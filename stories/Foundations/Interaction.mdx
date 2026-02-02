@@ -1,0 +1,284 @@
+{/* Interaction.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Interaction" />
+
+# Interaction
+
+Interaction patterns define how users engage with the interface. Consistent interactive states create predictable, trustworthy experiences.
+
+---
+
+## Interactive states
+
+Every interactive element should communicate its current state. See the **Components** section for specific implementations with correct visual treatments.
+
+---
+
+## State definitions
+
+| State | Description | Visual Treatment |
+|-------|-------------|------------------|
+| **Default** | Resting state | Base colors, no effects |
+| **Hover** | Pointer over element | Slightly darker/lighter, subtle shadow |
+| **Active/Pressed** | Currently being clicked | Darker color, inset shadow |
+| **Focus** | Keyboard focus | Focus ring (2px offset, brand color) |
+| **Disabled** | Cannot interact | Muted colors, reduced opacity, cursor: not-allowed |
+| **Loading** | Processing action | Spinner or pulse animation |
+
+---
+
+## Focus management
+
+Accessible focus indicators ensure keyboard users can navigate effectively.
+
+### Focus ring specification
+
+| Type | Color | Hex | Usage |
+|------|-------|-----|-------|
+| **Default** | Blue | #3B82F6 | Standard keyboard focus |
+| **Error** | Red | #D03131 | Focus on elements in error state |
+| **Success** | Green | #19B64E | Focus on elements in success state |
+
+Focus rings use a 2px offset (white gap) followed by a 4px colored ring.
+
+### Focus ring CSS
+
+```css
+/* Default focus style */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-base-white),
+              0 0 0 4px var(--color-blue-500);
+}
+
+/* Error state focus */
+.input-error:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-base-white),
+              0 0 0 4px var(--color-interaction-error);
+}
+```
+
+---
+
+## Cursor states
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginTop: '24px' }}>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'var(--color-neutral-50)',
+    borderRadius: '8px',
+    textAlign: 'center',
+    cursor: 'pointer',
+  }}>
+    <div style={{ fontSize: '24px', marginBottom: '8px' }}>👆</div>
+    <code style={{ fontSize: '12px' }}>pointer</code>
+    <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '4px' }}>Clickable</div>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'var(--color-neutral-50)',
+    borderRadius: '8px',
+    textAlign: 'center',
+    cursor: 'text',
+  }}>
+    <div style={{ fontSize: '24px', marginBottom: '8px' }}>📝</div>
+    <code style={{ fontSize: '12px' }}>text</code>
+    <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '4px' }}>Editable</div>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'var(--color-neutral-50)',
+    borderRadius: '8px',
+    textAlign: 'center',
+    cursor: 'not-allowed',
+  }}>
+    <div style={{ fontSize: '24px', marginBottom: '8px' }}>🚫</div>
+    <code style={{ fontSize: '12px' }}>not-allowed</code>
+    <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '4px' }}>Disabled</div>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'var(--color-neutral-50)',
+    borderRadius: '8px',
+    textAlign: 'center',
+    cursor: 'grab',
+  }}>
+    <div style={{ fontSize: '24px', marginBottom: '8px' }}>✋</div>
+    <code style={{ fontSize: '12px' }}>grab</code>
+    <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '4px' }}>Draggable</div>
+  </div>
+</div>
+
+---
+
+## Click/tap targets
+
+Ensure interactive elements are large enough for comfortable interaction.
+
+<div style={{ marginTop: '24px', padding: '24px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px' }}>
+  <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '32px',
+        height: '32px',
+        backgroundColor: 'var(--color-neutral-300)',
+        borderRadius: '4px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+        <span style={{ fontSize: '10px' }}>32</span>
+      </div>
+      <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Minimum</div>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '44px',
+        height: '44px',
+        backgroundColor: 'var(--color-amber-400)',
+        borderRadius: '4px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontWeight: 600,
+      }}>
+        <span style={{ fontSize: '12px' }}>44</span>
+      </div>
+      <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Recommended</div>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '48px',
+        height: '48px',
+        backgroundColor: 'var(--color-green-400)',
+        borderRadius: '4px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        fontWeight: 600,
+        color: 'white',
+      }}>
+        <span style={{ fontSize: '12px' }}>48</span>
+      </div>
+      <div style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Comfortable</div>
+    </div>
+  </div>
+  <div style={{ marginTop: '16px', fontSize: '14px', color: 'var(--color-neutral-600)' }}>
+    Target sizes in pixels. WCAG recommends minimum 44x44px for touch targets.
+  </div>
+</div>
+
+---
+
+## Feedback patterns
+
+### Loading states
+
+<div style={{ display: 'flex', gap: '32px', marginTop: '24px', alignItems: 'center' }}>
+  <div style={{ textAlign: 'center' }}>
+    <div style={{
+      width: '32px',
+      height: '32px',
+      border: '3px solid var(--color-neutral-200)',
+      borderTopColor: 'var(--color-amber-400)',
+      borderRadius: '50%',
+      animation: 'spin 1s linear infinite',
+    }} />
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Spinner</div>
+  </div>
+  <div style={{ textAlign: 'center' }}>
+    <div style={{
+      width: '120px',
+      height: '12px',
+      backgroundColor: 'var(--color-neutral-200)',
+      borderRadius: '6px',
+      animation: 'pulse 2s ease-in-out infinite',
+    }} />
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Skeleton</div>
+  </div>
+  <div style={{ textAlign: 'center' }}>
+    <div style={{
+      width: '120px',
+      height: '8px',
+      backgroundColor: 'var(--color-neutral-200)',
+      borderRadius: '4px',
+      overflow: 'hidden',
+    }}>
+      <div style={{
+        width: '60%',
+        height: '100%',
+        backgroundColor: 'var(--color-amber-400)',
+        borderRadius: '4px',
+      }} />
+    </div>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '8px' }}>Progress</div>
+  </div>
+</div>
+
+### Success/error feedback
+
+<div style={{ display: 'flex', gap: '24px', marginTop: '24px' }}>
+  <div style={{
+    padding: '16px 24px',
+    backgroundColor: 'var(--color-green-50)',
+    borderRadius: '8px',
+    borderLeft: '4px solid var(--color-interaction-success)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+  }}>
+    <span style={{ color: 'var(--color-interaction-success)', fontSize: '20px' }}>✓</span>
+    <span style={{ fontWeight: 500 }}>Success message</span>
+  </div>
+  <div style={{
+    padding: '16px 24px',
+    backgroundColor: 'var(--color-orange-50)',
+    borderRadius: '8px',
+    borderLeft: '4px solid var(--color-interaction-error)',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+  }}>
+    <span style={{ color: 'var(--color-interaction-error)', fontSize: '20px' }}>✕</span>
+    <span style={{ fontWeight: 500 }}>Error message</span>
+  </div>
+</div>
+
+---
+
+## Interaction colors
+
+| Color | Hex | Use Case |
+|-------|-----|----------|
+| **Error** | `#D03131` | Destructive actions, validation errors |
+| **Success** | `#19B64E` | Confirmations, positive outcomes |
+| **Disabled** | `#8E8F8F` | Inactive/unavailable elements |
+| **Hyperlink** | `#1282C0` | Text links, navigation |
+
+---
+
+## Best practices
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-green-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-green-500)' }}>
+    <strong style={{ color: 'var(--color-green-700)' }}>Do</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Provide visible focus states</li>
+      <li>Use consistent state colors</li>
+      <li>Give immediate feedback on actions</li>
+      <li>Make targets at least 44x44px</li>
+      <li>Show loading states for async actions</li>
+    </ul>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-orange-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-interaction-error)' }}>
+    <strong style={{ color: 'var(--color-interaction-error)' }}>Don't</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Remove focus outlines without replacement</li>
+      <li>Use color alone to convey state</li>
+      <li>Leave users uncertain about action results</li>
+      <li>Create tiny click targets</li>
+      <li>Block interactions during loading</li>
+    </ul>
+  </div>
+</div>

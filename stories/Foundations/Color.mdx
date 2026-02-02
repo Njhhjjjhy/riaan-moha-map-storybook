@@ -1,0 +1,355 @@
+{/* Color.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Our color system provides a consistent palette for the Moha Map application. Colors are organized into semantic categories for easy application.
+
+<div style={{ marginTop: '24px', padding: '16px', backgroundColor: 'var(--color-amber-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-brand-amber)' }}>
+  <strong>Light Mode Only</strong> — This design system is optimized for light mode interfaces.
+</div>
+
+---
+
+## Brand colors
+
+Our primary brand colors establish visual identity.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '24px' }}>
+  <div style={{ padding: '24px', backgroundColor: '#FBB931', borderRadius: '8px', color: '#1E1F20' }}>
+    <strong>Amber</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#FBB931</div>
+    <div style={{ fontSize: '12px', marginTop: '4px', opacity: 0.8 }}>Primary brand color</div>
+  </div>
+  <div style={{ padding: '24px', backgroundColor: '#FF9424', borderRadius: '8px', color: '#1E1F20' }}>
+    <strong>Orange</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#FF9424</div>
+    <div style={{ fontSize: '12px', marginTop: '4px', opacity: 0.8 }}>Minimal use</div>
+  </div>
+</div>
+
+---
+
+## Interaction colors
+
+Colors that communicate state and feedback.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: '#D03131', borderRadius: '8px', color: 'white' }}>
+    <strong>Error</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#D03131</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: '#19B64E', borderRadius: '8px', color: 'white' }}>
+    <strong>Success</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#19B64E</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: '#8E8F8F', borderRadius: '8px', color: 'white' }}>
+    <strong>Disabled</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#8E8F8F</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: '#1282C0', borderRadius: '8px', color: 'white' }}>
+    <strong>Hyperlink</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#1282C0</div>
+  </div>
+</div>
+
+---
+
+## Base colors
+
+Foundation colors for backgrounds and text.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: '#1E1F20', borderRadius: '8px', color: 'white' }}>
+    <strong>Black</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#1E1F20</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: '#FEFEFE', borderRadius: '8px', color: '#1E1F20', border: '1px solid #D8DBDF' }}>
+    <strong>White</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#FEFEFE</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: '#F9F9F9', borderRadius: '8px', color: '#1E1F20', border: '1px solid #D8DBDF' }}>
+    <strong>Background</strong>
+    <div style={{ fontSize: '14px', marginTop: '8px' }}>#F9F9F9</div>
+  </div>
+</div>
+
+---
+
+## Neutral scale
+
+A comprehensive grayscale for text, borders, and backgrounds.
+
+export const NeutralScale = () => {
+  const neutrals = [
+    { name: '50', value: '#FFFFFF' },
+    { name: '100', value: '#EDEEF1' },
+    { name: '200', value: '#D8DBDF' },
+    { name: '300', value: '#B6BAC3' },
+    { name: '400', value: '#8E95A2' },
+    { name: '500', value: '#6B7280' },
+    { name: '600', value: '#5B616E' },
+    { name: '700', value: '#4A4E5A' },
+    { name: '800', value: '#40444C' },
+    { name: '900', value: '#383A42' },
+    { name: '950', value: '#25272C' },
+  ];
+  return (
+    <div style={{ display: 'flex', marginTop: '24px' }}>
+      {neutrals.map((color, i) => (
+        <div key={color.name} style={{
+          flex: 1,
+          padding: '16px 8px',
+          backgroundColor: color.value,
+          color: i < 5 ? '#1E1F20' : '#FEFEFE',
+          textAlign: 'center',
+          fontSize: '12px',
+          borderRadius: i === 0 ? '8px 0 0 8px' : i === neutrals.length - 1 ? '0 8px 8px 0' : '0',
+        }}>
+          <div style={{ fontWeight: 600 }}>{color.name}</div>
+          <div style={{ marginTop: '4px', opacity: 0.8 }}>{color.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<NeutralScale />
+
+---
+
+## Amber scale
+
+The primary brand color with full tonal range.
+
+export const AmberScale = () => {
+  const ambers = [
+    { name: '50', value: '#FFFBEC' },
+    { name: '100', value: '#FEF2C9' },
+    { name: '200', value: '#FCE590' },
+    { name: '300', value: '#FBD259' },
+    { name: '400', value: '#FBB931' },
+    { name: '500', value: '#FFB111' },
+    { name: '600', value: '#F5A500' },
+    { name: '700', value: '#E79B00' },
+    { name: '800', value: '#D79000' },
+    { name: '900', value: '#BB7D00' },
+    { name: '950', value: '#A36D00' },
+  ];
+  return (
+    <div style={{ display: 'flex', marginTop: '24px' }}>
+      {ambers.map((color, i) => (
+        <div key={color.name} style={{
+          flex: 1,
+          padding: '16px 8px',
+          backgroundColor: color.value,
+          color: i < 6 ? '#1E1F20' : '#FEFEFE',
+          textAlign: 'center',
+          fontSize: '12px',
+          borderRadius: i === 0 ? '8px 0 0 8px' : i === ambers.length - 1 ? '0 8px 8px 0' : '0',
+        }}>
+          <div style={{ fontWeight: 600 }}>{color.name}</div>
+          <div style={{ marginTop: '4px', opacity: 0.8 }}>{color.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<AmberScale />
+
+---
+
+## Green scale
+
+Used for success states and positive indicators.
+
+export const GreenScale = () => {
+  const greens = [
+    { name: '50', value: '#F0FDF4' },
+    { name: '100', value: '#DDFCE8' },
+    { name: '200', value: '#BDF6D1' },
+    { name: '300', value: '#8EE5AD' },
+    { name: '400', value: '#52DC83' },
+    { name: '500', value: '#19B64E' },
+    { name: '600', value: '#12A443' },
+    { name: '700', value: '#12953E' },
+    { name: '800', value: '#0F7D34' },
+    { name: '900', value: '#0C6C2D' },
+    { name: '950', value: '#0A5925' },
+  ];
+  return (
+    <div style={{ display: 'flex', marginTop: '24px' }}>
+      {greens.map((color, i) => (
+        <div key={color.name} style={{
+          flex: 1,
+          padding: '16px 8px',
+          backgroundColor: color.value,
+          color: i < 5 ? '#1E1F20' : '#FEFEFE',
+          textAlign: 'center',
+          fontSize: '12px',
+          borderRadius: i === 0 ? '8px 0 0 8px' : i === greens.length - 1 ? '0 8px 8px 0' : '0',
+        }}>
+          <div style={{ fontWeight: 600 }}>{color.name}</div>
+          <div style={{ marginTop: '4px', opacity: 0.8 }}>{color.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<GreenScale />
+
+---
+
+## Blue scale
+
+Complementary color for data visualization and interactive elements.
+
+export const BlueScale = () => {
+  const blues = [
+    { name: '50', value: '#EFF6FF' },
+    { name: '100', value: '#DBEAFE' },
+    { name: '200', value: '#BFDBFE' },
+    { name: '300', value: '#93C5FD' },
+    { name: '400', value: '#60A5FA' },
+    { name: '500', value: '#3B82F6' },
+    { name: '600', value: '#2563EB' },
+    { name: '700', value: '#1D4ED8' },
+    { name: '800', value: '#1E40AF' },
+    { name: '900', value: '#1E3A8A' },
+    { name: '950', value: '#172554' },
+  ];
+  return (
+    <div style={{ display: 'flex', marginTop: '24px' }}>
+      {blues.map((color, i) => (
+        <div key={color.name} style={{
+          flex: 1,
+          padding: '16px 8px',
+          backgroundColor: color.value,
+          color: i < 5 ? '#1E1F20' : '#FEFEFE',
+          textAlign: 'center',
+          fontSize: '12px',
+          borderRadius: i === 0 ? '8px 0 0 8px' : i === blues.length - 1 ? '0 8px 8px 0' : '0',
+        }}>
+          <div style={{ fontWeight: 600 }}>{color.name}</div>
+          <div style={{ marginTop: '4px', opacity: 0.8 }}>{color.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<BlueScale />
+
+---
+
+## Orange scale
+
+Available but should be used minimally in this project.
+
+export const OrangeScale = () => {
+  const oranges = [
+    { name: '50', value: '#FFF7EE' },
+    { name: '100', value: '#FFEDD6' },
+    { name: '200', value: '#FDD6AD' },
+    { name: '300', value: '#FBB979' },
+    { name: '400', value: '#FF9424' },
+    { name: '500', value: '#FF8505' },
+    { name: '600', value: '#EF7A00' },
+    { name: '700', value: '#E37400' },
+    { name: '800', value: '#CF6A00' },
+    { name: '900', value: '#B95F00' },
+    { name: '950', value: '#A05200' },
+  ];
+  return (
+    <div style={{ display: 'flex', marginTop: '24px', opacity: 0.7 }}>
+      {oranges.map((color, i) => (
+        <div key={color.name} style={{
+          flex: 1,
+          padding: '16px 8px',
+          backgroundColor: color.value,
+          color: i < 5 ? '#1E1F20' : '#FEFEFE',
+          textAlign: 'center',
+          fontSize: '12px',
+          borderRadius: i === 0 ? '8px 0 0 8px' : i === oranges.length - 1 ? '0 8px 8px 0' : '0',
+        }}>
+          <div style={{ fontWeight: 600 }}>{color.name}</div>
+          <div style={{ marginTop: '4px', opacity: 0.8 }}>{color.value}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<OrangeScale />
+
+<div style={{ marginTop: '16px', padding: '12px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '8px', fontSize: '14px', color: 'var(--color-neutral-600)' }}>
+  ⚠️ Orange is available in the palette but should be used sparingly in this project. Prefer Amber for brand elements.
+</div>
+
+---
+
+## Text color usage
+
+| Context | Color | Token | Contrast |
+|---------|-------|-------|----------|
+| Primary text | Black (#1E1F20) | `--color-text-primary` | 17.7:1 |
+| Secondary text | Neutral 600 | `--color-text-secondary` | 5.7:1 |
+| Pill/Button text | **Neutral 800** (#40444C) | `--color-neutral-800` | 7.2:1 |
+| Disabled text | Neutral 400 | `--color-interaction-disabled` | 3.5:1 |
+
+<div style={{ marginTop: '16px', padding: '16px', backgroundColor: 'var(--color-amber-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-brand-amber)' }}>
+  <strong>Pill buttons:</strong> Use <code>--color-neutral-800</code> for text in pill/chip buttons on amber backgrounds for optimal contrast.
+</div>
+
+---
+
+## Usage guidelines
+
+### CSS custom properties
+
+```css
+/* Brand */
+var(--color-brand-amber)
+var(--color-brand-orange)
+
+/* Interaction */
+var(--color-interaction-error)
+var(--color-interaction-success)
+var(--color-interaction-disabled)
+var(--color-interaction-hyperlink)
+
+/* Base */
+var(--color-base-black)
+var(--color-base-white)
+var(--color-base-background)
+
+/* Scales (50-950) */
+var(--color-neutral-500)
+var(--color-neutral-800)  /* Pill/button text */
+var(--color-amber-400)
+var(--color-green-500)
+var(--color-blue-500)
+var(--color-orange-400)
+
+/* Semantic */
+var(--color-text-primary)
+var(--color-text-secondary)
+var(--color-bg-primary)
+var(--color-border-default)
+```
+
+### TypeScript import
+
+```tsx
+import { colors, amber, neutral, blue, green } from '../src/tokens';
+
+// Access specific colors
+colors.brand.amber      // '#FBB931'
+colors.neutral[500]     // '#6B7280'
+colors.blue[500]        // '#3B82F6'
+colors.semantic.textPrimary  // '#1E1F20'
+```

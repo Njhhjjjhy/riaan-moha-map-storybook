@@ -1,0 +1,64 @@
+import{j as e,M as o}from"./blocks-yo-MLa4c.js";import{useMDXComponents as s}from"./index-CfTqfN2b.js";import"./preload-helper-PPVm8Dsz.js";import"./iframe-OBkJSqe_.js";import"./index-D4Hk3hMM.js";function n(i){const r={h1:"h1",h2:"h2",h3:"h3",hr:"hr",li:"li",ol:"ol",p:"p",strong:"strong",ul:"ul",...s(),...i.components};return e.jsxs(e.Fragment,{children:[`
+`,`
+`,e.jsx(o,{title:"Guidelines/Design Principles"}),`
+`,e.jsx(r.h1,{id:"design-principles",children:"Design Principles"}),`
+`,e.jsx(r.p,{children:"These principles guide every design decision in the Moha Map application. They ensure consistency, usability, and a cohesive experience."}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"core-principles",children:"Core principles"}),`
+`,e.jsxs("div",{style:{display:"grid",gridTemplateColumns:"repeat(2, 1fr)",gap:"24px",marginTop:"24px"},children:[e.jsxs("div",{style:{padding:"32px",backgroundColor:"var(--color-amber-50)",borderRadius:"12px",borderTop:"4px solid var(--color-brand-amber)"},children:[e.jsx("h3",{style:{margin:"0 0 12px 0",fontSize:"20px"},children:"Clarity"}),e.jsx("p",{style:{margin:0,color:"var(--color-neutral-700)",lineHeight:"1.6"},children:e.jsx(r.p,{children:"Information is presented clearly and without ambiguity. Users should immediately understand what they're seeing and what actions they can take."})})]}),e.jsxs("div",{style:{padding:"32px",backgroundColor:"var(--color-blue-50)",borderRadius:"12px",borderTop:"4px solid var(--color-blue-500)"},children:[e.jsx("h3",{style:{margin:"0 0 12px 0",fontSize:"20px"},children:"Consistency"}),e.jsx("p",{style:{margin:0,color:"var(--color-neutral-700)",lineHeight:"1.6"},children:e.jsx(r.p,{children:"Familiar patterns and behaviors across the application. Once users learn an interaction, it works the same way everywhere."})})]}),e.jsxs("div",{style:{padding:"32px",backgroundColor:"var(--color-green-50)",borderRadius:"12px",borderTop:"4px solid var(--color-green-500)"},children:[e.jsx("h3",{style:{margin:"0 0 12px 0",fontSize:"20px"},children:"Accessibility"}),e.jsx("p",{style:{margin:0,color:"var(--color-neutral-700)",lineHeight:"1.6"},children:e.jsx(r.p,{children:"Designed for everyone, following WCAG 2.1 AA standards. No user should be excluded from using the application effectively."})})]}),e.jsxs("div",{style:{padding:"32px",backgroundColor:"var(--color-neutral-100)",borderRadius:"12px",borderTop:"4px solid var(--color-neutral-500)"},children:[e.jsx("h3",{style:{margin:"0 0 12px 0",fontSize:"20px"},children:"Desktop-First"}),e.jsx("p",{style:{margin:0,color:"var(--color-neutral-700)",lineHeight:"1.6"},children:e.jsx(r.p,{children:"Optimized for desktop experiences with larger screens and precise pointer input. Take advantage of available space and interaction precision."})})]})]}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"visual-hierarchy",children:"Visual hierarchy"}),`
+`,e.jsx(r.p,{children:"Good hierarchy guides users through content in order of importance."}),`
+`,e.jsx(r.h3,{id:"1-size-establishes-importance",children:"1. Size establishes importance"}),`
+`,e.jsxs("div",{style:{marginTop:"16px"},children:[e.jsx("div",{style:{fontSize:"44px",fontWeight:600,lineHeight:"1.2",marginBottom:"16px"},children:"Primary Content"}),e.jsx("div",{style:{fontSize:"28px",fontWeight:600,lineHeight:"1.3",marginBottom:"12px",color:"var(--color-neutral-700)"},children:"Secondary Content"}),e.jsx("div",{style:{fontSize:"18px",lineHeight:"1.5",marginBottom:"8px",color:"var(--color-neutral-600)"},children:"Supporting details and descriptions"}),e.jsx("div",{style:{fontSize:"14px",lineHeight:"1.5",color:"var(--color-neutral-500)"},children:"Metadata, timestamps, fine print"})]}),`
+`,e.jsx(r.h3,{id:"2-color-draws-attention",children:"2. Color draws attention"}),`
+`,e.jsxs("div",{style:{marginTop:"16px",display:"flex",gap:"16px"},children:[e.jsx("div",{style:{padding:"16px 32px",backgroundColor:"var(--color-amber-400)",borderRadius:"8px",fontWeight:600},children:"Primary Action"}),e.jsx("div",{style:{padding:"16px 32px",backgroundColor:"var(--color-neutral-200)",borderRadius:"8px",fontWeight:500},children:"Secondary"}),e.jsx("div",{style:{padding:"16px 32px",border:"1px solid var(--color-neutral-300)",borderRadius:"8px",color:"var(--color-neutral-600)"},children:"Tertiary"})]}),`
+`,e.jsx(r.h3,{id:"3-space-creates-groups",children:"3. Space creates groups"}),`
+`,e.jsx("div",{style:{marginTop:"16px",padding:"24px",backgroundColor:"var(--color-neutral-50)",borderRadius:"8px"},children:e.jsxs("div",{style:{display:"flex",gap:"48px"},children:[e.jsxs("div",{children:[e.jsxs("div",{style:{display:"flex",gap:"8px",marginBottom:"4px"},children:[e.jsx("div",{style:{width:"80px",height:"16px",backgroundColor:"var(--color-amber-300)",borderRadius:"4px"}}),e.jsx("div",{style:{width:"60px",height:"16px",backgroundColor:"var(--color-amber-300)",borderRadius:"4px"}})]}),e.jsx("div",{style:{fontSize:"12px",color:"var(--color-neutral-500)"},children:"Tight spacing = related"})]}),e.jsxs("div",{children:[e.jsxs("div",{style:{display:"flex",gap:"32px",marginBottom:"4px"},children:[e.jsx("div",{style:{width:"80px",height:"16px",backgroundColor:"var(--color-blue-300)",borderRadius:"4px"}}),e.jsx("div",{style:{width:"60px",height:"16px",backgroundColor:"var(--color-blue-300)",borderRadius:"4px"}})]}),e.jsx("div",{style:{fontSize:"12px",color:"var(--color-neutral-500)"},children:"Loose spacing = separate"})]})]})}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"content-guidelines",children:"Content guidelines"}),`
+`,e.jsx(r.h3,{id:"writing-style",children:"Writing style"}),`
+`,e.jsx(r.p,{children:`| Do | Don't |
+|----|-------|
+| Use clear, concise language | Use jargon or technical terms |
+| Write in active voice | Use passive constructions |
+| Be specific and actionable | Be vague or abstract |
+| Use sentence case for UI text | USE ALL CAPS (except abbreviations) |`}),`
+`,e.jsx(r.h3,{id:"labels-and-actions",children:"Labels and actions"}),`
+`,e.jsxs("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"24px",marginTop:"16px"},children:[e.jsxs("div",{style:{padding:"20px",backgroundColor:"var(--color-green-50)",borderRadius:"8px"},children:[e.jsx("strong",{style:{color:"var(--color-green-700)"},children:"Good"}),e.jsxs("ul",{style:{margin:"12px 0 0 0",paddingLeft:"20px",color:"var(--color-neutral-700)"},children:[e.jsx("li",{children:'"Save changes"'}),e.jsx("li",{children:'"Delete property"'}),e.jsx("li",{children:'"Show on map"'}),e.jsx("li",{children:'"3 items selected"'})]})]}),e.jsxs("div",{style:{padding:"20px",backgroundColor:"var(--color-orange-50)",borderRadius:"8px"},children:[e.jsx("strong",{style:{color:"var(--color-interaction-error)"},children:"Avoid"}),e.jsxs("ul",{style:{margin:"12px 0 0 0",paddingLeft:"20px",color:"var(--color-neutral-700)"},children:[e.jsx("li",{children:'"Submit"'}),e.jsx("li",{children:'"OK"'}),e.jsx("li",{children:'"Click here"'}),e.jsx("li",{children:'"Items: 3"'})]})]})]}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"layout-principles",children:"Layout principles"}),`
+`,e.jsx(r.h3,{id:"desktop-optimization",children:"Desktop optimization"}),`
+`,e.jsx("div",{style:{marginTop:"16px",padding:"24px",backgroundColor:"var(--color-neutral-50)",borderRadius:"8px"},children:e.jsxs("div",{style:{display:"grid",gridTemplateColumns:"200px 1fr 280px",gap:"16px",height:"200px"},children:[e.jsxs("div",{style:{backgroundColor:"var(--color-neutral-200)",borderRadius:"8px",padding:"16px"},children:[e.jsx("div",{style:{fontSize:"12px",fontWeight:600,color:"var(--color-neutral-600)"},children:"Navigation"}),e.jsx("div",{style:{fontSize:"11px",color:"var(--color-neutral-500)",marginTop:"4px"},children:"Fixed sidebar for quick access"})]}),e.jsxs("div",{style:{backgroundColor:"var(--color-amber-100)",borderRadius:"8px",padding:"16px"},children:[e.jsx("div",{style:{fontSize:"12px",fontWeight:600,color:"var(--color-neutral-700)"},children:"Main Content"}),e.jsx("div",{style:{fontSize:"11px",color:"var(--color-neutral-600)",marginTop:"4px"},children:"Primary focus area - map, data views"})]}),e.jsxs("div",{style:{backgroundColor:"var(--color-neutral-200)",borderRadius:"8px",padding:"16px"},children:[e.jsx("div",{style:{fontSize:"12px",fontWeight:600,color:"var(--color-neutral-600)"},children:"Details Panel"}),e.jsx("div",{style:{fontSize:"11px",color:"var(--color-neutral-500)",marginTop:"4px"},children:"Contextual information"})]})]})}),`
+`,e.jsx(r.h3,{id:"spacing-rhythm",children:"Spacing rhythm"}),`
+`,e.jsxs(r.ul,{children:[`
+`,e.jsx(r.li,{children:"Use consistent spacing between sections"}),`
+`,e.jsx(r.li,{children:"Group related elements with tighter spacing"}),`
+`,e.jsx(r.li,{children:"Give important elements breathing room"}),`
+`,e.jsx(r.li,{children:"Align elements to a consistent grid"}),`
+`]}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"data-visualization",children:"Data visualization"}),`
+`,e.jsx(r.h3,{id:"color-usage-in-data",children:"Color usage in data"}),`
+`,e.jsx("div",{style:{marginTop:"16px",padding:"24px",backgroundColor:"var(--color-neutral-50)",borderRadius:"8px"},children:e.jsxs("div",{style:{display:"flex",gap:"16px",flexWrap:"wrap"},children:[e.jsxs("div",{style:{display:"flex",alignItems:"center",gap:"8px"},children:[e.jsx("div",{style:{width:"24px",height:"24px",backgroundColor:"var(--color-amber-400)",borderRadius:"4px"}}),e.jsx("span",{style:{fontSize:"14px"},children:"Primary data"})]}),e.jsxs("div",{style:{display:"flex",alignItems:"center",gap:"8px"},children:[e.jsx("div",{style:{width:"24px",height:"24px",backgroundColor:"var(--color-blue-500)",borderRadius:"4px"}}),e.jsx("span",{style:{fontSize:"14px"},children:"Comparison data"})]}),e.jsxs("div",{style:{display:"flex",alignItems:"center",gap:"8px"},children:[e.jsx("div",{style:{width:"24px",height:"24px",backgroundColor:"var(--color-green-500)",borderRadius:"4px"}}),e.jsx("span",{style:{fontSize:"14px"},children:"Positive trend"})]}),e.jsxs("div",{style:{display:"flex",alignItems:"center",gap:"8px"},children:[e.jsx("div",{style:{width:"24px",height:"24px",backgroundColor:"var(--color-interaction-error)",borderRadius:"4px"}}),e.jsx("span",{style:{fontSize:"14px"},children:"Negative trend"})]})]})}),`
+`,e.jsx(r.h3,{id:"map-color-guidelines",children:"Map color guidelines"}),`
+`,e.jsxs(r.ul,{children:[`
+`,e.jsx(r.li,{children:"Use color scales for continuous data (lighter = lower, darker = higher)"}),`
+`,e.jsx(r.li,{children:"Reserve red for warnings/risks, green for positive indicators"}),`
+`,e.jsx(r.li,{children:"Ensure sufficient contrast against map backgrounds"}),`
+`,e.jsx(r.li,{children:"Provide legends for all color-coded data"}),`
+`]}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"decision-framework",children:"Decision framework"}),`
+`,e.jsx(r.p,{children:"When making design decisions, ask:"}),`
+`,e.jsxs(r.ol,{children:[`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Is it clear?"})," Can users understand it immediately?"]}),`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Is it consistent?"})," Does it match existing patterns?"]}),`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Is it accessible?"})," Can everyone use it?"]}),`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Is it necessary?"})," Does it serve a clear purpose?"]}),`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Is it simple?"})," Is there a simpler solution?"]}),`
+`]}),`
+`,e.jsx(r.hr,{}),`
+`,e.jsx(r.h2,{id:"when-to-break-rules",children:"When to break rules"}),`
+`,e.jsx(r.p,{children:"Rules exist to create consistency, but sometimes breaking them is appropriate:"}),`
+`,e.jsxs("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"24px",marginTop:"16px"},children:[e.jsxs("div",{style:{padding:"20px",backgroundColor:"var(--color-green-50)",borderRadius:"8px"},children:[e.jsx("strong",{style:{color:"var(--color-green-700)"},children:"Good reasons to break rules"}),e.jsxs("ul",{style:{margin:"12px 0 0 0",paddingLeft:"20px",color:"var(--color-neutral-700)",fontSize:"14px"},children:[e.jsx("li",{children:"Improving accessibility"}),e.jsx("li",{children:"Solving a unique problem"}),e.jsx("li",{children:"User research indicates need"}),e.jsx("li",{children:"Technical constraints require it"})]})]}),e.jsxs("div",{style:{padding:"20px",backgroundColor:"var(--color-orange-50)",borderRadius:"8px"},children:[e.jsx("strong",{style:{color:"var(--color-interaction-error)"},children:"Bad reasons to break rules"}),e.jsxs("ul",{style:{margin:"12px 0 0 0",paddingLeft:"20px",color:"var(--color-neutral-700)",fontSize:"14px"},children:[e.jsx("li",{children:"Personal preference"}),e.jsx("li",{children:'"It looks cool"'}),e.jsx("li",{children:"Following trends blindly"}),e.jsx("li",{children:"Not knowing the rule exists"})]})]})]})]})}function p(i={}){const{wrapper:r}={...s(),...i.components};return r?e.jsx(r,{...i,children:e.jsx(n,{...i})}):n(i)}export{p as default};

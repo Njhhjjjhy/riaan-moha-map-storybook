@@ -1,0 +1,226 @@
+/**
+ * RailCommuteDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.rail-commute {
+  animation: fadeIn var(--duration-normal) var(--ease-out) forwards;
+}
+
+/* ==================== Header ==================== */
+
+.rail-commute__header {
+  margin-bottom: var(--space-4);
+}
+
+.rail-commute__title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.rail-commute__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 0 0;
+}
+
+/* ==================== Origin Card ==================== */
+
+.rail-commute__origin-card {
+  padding: var(--space-3);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.rail-commute__origin-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.rail-commute__train-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-brand-amber);
+}
+
+.rail-commute__origin-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.rail-commute__origin-jp {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==================== Section ==================== */
+
+.rail-commute__section {
+  margin-bottom: var(--space-4);
+}
+
+.rail-commute__section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--space-3) 0;
+}
+
+/* ==================== Route Card ==================== */
+
+.rail-commute__route-card {
+  padding: var(--space-3);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-3);
+}
+
+.rail-commute__route-card:last-child {
+  margin-bottom: 0;
+}
+
+.rail-commute__route-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.rail-commute__station-info {
+  flex: 1;
+}
+
+.rail-commute__station-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rail-commute__indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.rail-commute__station-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.rail-commute__station-name-jp {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 0 calc(12px + var(--space-2));
+}
+
+/* ==================== Metrics ==================== */
+
+.rail-commute__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.rail-commute__metric-card {
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3);
+}
+
+.rail-commute__metric-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.rail-commute__metric-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-mono);
+  color: var(--color-base-white);
+}
+
+.rail-commute__metric-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.rail-commute__metric-unit {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+/* ==================== Reference Link ==================== */
+
+.rail-commute__ref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-xs);
+  color: var(--color-brand-amber);
+  text-decoration: none;
+  margin-left: var(--space-1);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.rail-commute__ref-link:hover {
+  color: rgba(251, 185, 49, 0.8);
+}
+
+.rail-commute__external-icon {
+  width: 10px;
+  height: 10px;
+}
+
+/* ==================== Summary ==================== */
+
+.rail-commute__summary {
+  padding: var(--space-3);
+  background-color: rgba(251, 185, 49, 0.1);
+  border: 1px solid rgba(251, 185, 49, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.rail-commute__summary-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-amber);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.rail-commute__summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.rail-commute__summary-item {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.rail-commute__summary-label {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}

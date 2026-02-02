@@ -1,0 +1,363 @@
+{/* Accessibility.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Accessibility" />
+
+# Accessibility
+
+Accessibility ensures everyone can use the Moha Map application effectively. We follow WCAG 2.1 AA standards as our baseline.
+
+---
+
+## Quick reference
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-blue-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--color-blue-600)' }}>{"4.5:1"}</div>
+    <div style={{ fontSize: '14px', color: 'var(--color-neutral-600)', marginTop: '4px' }}>Normal text contrast</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-blue-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--color-blue-600)' }}>{"3:1"}</div>
+    <div style={{ fontSize: '14px', color: 'var(--color-neutral-600)', marginTop: '4px' }}>Large text contrast</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-blue-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--color-blue-600)' }}>44px</div>
+    <div style={{ fontSize: '14px', color: 'var(--color-neutral-600)', marginTop: '4px' }}>Min touch target</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-blue-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--color-blue-600)' }}>AA</div>
+    <div style={{ fontSize: '14px', color: 'var(--color-neutral-600)', marginTop: '4px' }}>WCAG target level</div>
+  </div>
+</div>
+
+---
+
+## Color contrast
+
+### Text contrast requirements
+
+| Text Type | Minimum Ratio | Example Use |
+|-----------|---------------|-------------|
+| Normal text (under 18px) | 4.5 to 1 | Body copy, labels |
+| Large text (18px bold or 24px+) | 3 to 1 | Headlines, buttons |
+| UI components | 3 to 1 | Icons, borders, focus rings |
+
+### Our colors meet standards
+
+<div style={{ marginTop: '16px' }}>
+  <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+    <div style={{ padding: '16px 24px', backgroundColor: 'var(--color-base-black)', color: 'var(--color-base-white)', borderRadius: '8px' }}>
+      <div style={{ fontWeight: 600 }}>Black on White</div>
+      <div style={{ fontSize: '12px', opacity: 0.8 }}>{"Ratio: 17.7:1 ✓"}</div>
+    </div>
+    <div style={{ padding: '16px 24px', backgroundColor: 'var(--color-base-white)', color: 'var(--color-neutral-600)', borderRadius: '8px', border: '1px solid var(--color-neutral-200)' }}>
+      <div style={{ fontWeight: 600 }}>Neutral-600 on White</div>
+      <div style={{ fontSize: '12px' }}>{"Ratio: 5.7:1 ✓"}</div>
+    </div>
+    <div style={{ padding: '16px 24px', backgroundColor: 'var(--color-amber-400)', color: 'var(--color-base-black)', borderRadius: '8px' }}>
+      <div style={{ fontWeight: 600 }}>Black on Amber-400</div>
+      <div style={{ fontSize: '12px' }}>{"Ratio: 9.1:1 ✓"}</div>
+    </div>
+  </div>
+</div>
+
+### Don't rely on color alone
+
+Always provide additional visual cues beyond color.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '16px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-green-50)', borderRadius: '8px' }}>
+    <strong style={{ color: 'var(--color-green-700)' }}>Good</strong>
+    <div style={{ marginTop: '12px', display: 'flex', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <span style={{ color: 'var(--color-green-500)' }}>✓</span>
+        <span style={{ color: 'var(--color-green-700)' }}>Success</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <span style={{ color: 'var(--color-interaction-error)' }}>✕</span>
+        <span style={{ color: 'var(--color-interaction-error)' }}>Error</span>
+      </div>
+    </div>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-600)', marginTop: '8px' }}>Color + icon + text</div>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-orange-50)', borderRadius: '8px' }}>
+    <strong style={{ color: 'var(--color-interaction-error)' }}>Avoid</strong>
+    <div style={{ marginTop: '12px', display: 'flex', gap: '12px' }}>
+      <div style={{ width: '16px', height: '16px', backgroundColor: 'var(--color-green-500)', borderRadius: '50%' }} />
+      <div style={{ width: '16px', height: '16px', backgroundColor: 'var(--color-interaction-error)', borderRadius: '50%' }} />
+    </div>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-600)', marginTop: '8px' }}>Color only</div>
+  </div>
+</div>
+
+---
+
+## Interactive elements
+
+### Touch target requirements
+
+All interactive elements must meet minimum touch target sizes:
+
+| Element | Minimum Size | Notes |
+|---------|--------------|-------|
+| Buttons | 44 × 44px | WCAG 2.1 AA requirement |
+| Links | 44 × 44px | Or adequate spacing between links |
+| Form inputs | 44px height | Full width recommended |
+| Pill/Chip buttons | 44px min-height | See specifications below |
+
+### Pill/Chip button specifications
+
+Used for suggestion prompts, tags, and selectable options:
+
+| Property | Value | Rationale |
+|----------|-------|-----------|
+| Min height | 44px | WCAG touch target |
+| Border radius | 8px | Consistent with design system |
+| Font size | 14.4px (sm) | Matches body text |
+| Text color | Neutral 800 | 7.2:1 contrast ratio |
+| Text alignment | **Left** | STRICT: All text left-aligned |
+| Background | Amber 50 | Low-contrast, accessible |
+| Border | 1px Amber 300 | 3:1 UI component contrast |
+
+<div style={{ marginTop: '16px', padding: '16px', backgroundColor: 'var(--color-amber-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-brand-amber)' }}>
+  <strong>Important:</strong> Text inside pill buttons must always be left-aligned, never centered.
+</div>
+
+---
+
+## Keyboard navigation
+
+All interactive elements must be accessible via keyboard.
+
+### Focus order
+
+Focus should follow a logical, predictable order (typically left-to-right, top-to-bottom).
+
+### Focus indicators
+
+All focusable elements need visible focus states. Focus ring specifications:
+
+- **Default focus**: 2px offset ring in Blue (#3B82F6)
+- **Error state focus**: 2px offset ring in Red (#D03131)
+- **Success state focus**: 2px offset ring in Green (#19B64E)
+
+See the **Components** section for specific button and input focus state implementations.
+
+### Keyboard shortcuts
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Move to next focusable element |
+| `Shift + Tab` | Move to previous focusable element |
+| `Enter` / `Space` | Activate buttons, links |
+| `Escape` | Close modals, dismiss dropdowns |
+| `Arrow keys` | Navigate within components |
+
+---
+
+## Screen readers
+
+### Semantic HTML
+
+Use proper HTML elements for their intended purpose.
+
+```html
+<!-- Good -->
+<button>Save</button>
+<nav>...</nav>
+<main>...</main>
+<h1>Page Title</h1>
+
+<!-- Avoid -->
+<div onclick="...">Save</div>
+<div class="nav">...</div>
+<div class="main">...</div>
+<div class="title">Page Title</div>
+```
+
+### ARIA labels
+
+Provide context when visual meaning isn't clear.
+
+```html
+<!-- Icon-only button -->
+<button aria-label="Close dialog">
+  <CloseIcon />
+</button>
+
+<!-- Form field -->
+<input
+  type="text"
+  aria-label="Search properties"
+  aria-describedby="search-hint"
+/>
+<span id="search-hint">Enter address or property ID</span>
+```
+
+### Live regions
+
+Announce dynamic content changes.
+
+```html
+<!-- Success message -->
+<div role="status" aria-live="polite">
+  Property saved successfully
+</div>
+
+<!-- Error message -->
+<div role="alert" aria-live="assertive">
+  Unable to save. Please try again.
+</div>
+```
+
+---
+
+## Motion and animation
+
+### Reduced motion
+
+Respect user preferences for reduced motion.
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+```
+
+### Animation guidelines
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '16px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-green-50)', borderRadius: '8px' }}>
+    <strong style={{ color: 'var(--color-green-700)' }}>Safe animations</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Opacity fades</li>
+      <li>Small transforms (&lt;16px movement)</li>
+      <li>Color transitions</li>
+      <li>Scale changes under 10%</li>
+    </ul>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-orange-50)', borderRadius: '8px' }}>
+    <strong style={{ color: 'var(--color-interaction-error)' }}>Use caution</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Parallax effects</li>
+      <li>Auto-playing video</li>
+      <li>Flashing content (&gt;3 flashes/sec)</li>
+      <li>Continuous animations</li>
+    </ul>
+  </div>
+</div>
+
+---
+
+## Forms
+
+### Labels
+
+Every input must have an associated label.
+
+<div style={{ marginTop: '16px', maxWidth: '400px' }}>
+  <div style={{ marginBottom: '16px' }}>
+    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>Property Name</label>
+    <input
+      type="text"
+      style={{
+        width: '100%',
+        padding: '12px',
+        border: '1px solid var(--color-neutral-300)',
+        borderRadius: '8px',
+      }}
+    />
+  </div>
+  <div>
+    <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500 }}>
+      Price <span style={{ color: 'var(--color-interaction-error)' }}>*</span>
+    </label>
+    <input
+      type="text"
+      style={{
+        width: '100%',
+        padding: '12px',
+        border: '1px solid var(--color-neutral-300)',
+        borderRadius: '8px',
+      }}
+    />
+    <span style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '4px', display: 'block' }}>
+      Enter value in Japanese Yen
+    </span>
+  </div>
+</div>
+
+### Error Messages
+
+Clearly indicate what went wrong and how to fix it.
+
+<div style={{ marginTop: '16px', maxWidth: '400px' }}>
+  <label style={{ display: 'block', marginBottom: '6px', fontWeight: 500, color: 'var(--color-interaction-error)' }}>
+    Email Address
+  </label>
+  <input
+    type="email"
+    value="invalid-email"
+    aria-invalid="true"
+    aria-describedby="email-error"
+    style={{
+      width: '100%',
+      padding: '12px',
+      border: '2px solid var(--color-interaction-error)',
+      borderRadius: '8px',
+    }}
+  />
+  <div id="email-error" style={{
+    color: 'var(--color-interaction-error)',
+    fontSize: '14px',
+    marginTop: '6px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+  }}>
+    <span>✕</span> Please enter a valid email address
+  </div>
+</div>
+
+---
+
+## Checklist
+
+### Before launch
+
+- [ ] All images have alt text
+- [ ] Color contrast meets 4.5:1 minimum
+- [ ] All interactive elements are keyboard accessible
+- [ ] Focus order is logical
+- [ ] Focus indicators are visible
+- [ ] Form fields have labels
+- [ ] Error messages are clear and specific
+- [ ] Animations respect reduced motion preference
+- [ ] Headings follow proper hierarchy (h1 → h2 → h3)
+- [ ] Page has a descriptive title
+- [ ] Language is set on the html element
+
+### Testing tools
+
+| Tool | Purpose |
+|------|---------|
+| **axe DevTools** | Automated accessibility testing |
+| **WAVE** | Visual accessibility feedback |
+| **Lighthouse** | Performance and a11y audit |
+| **VoiceOver / NVDA** | Screen reader testing |
+| **Keyboard only** | Tab through entire interface |
+
+---
+
+## Resources
+
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- [A11y Project Checklist](https://www.a11yproject.com/checklist/)
+- [Inclusive Design Principles](https://inclusivedesignprinciples.org/)

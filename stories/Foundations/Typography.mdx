@@ -1,0 +1,400 @@
+{/* Typography.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Our typography system creates clear hierarchy and excellent readability. Built on an 18px base with a 1.250 (Major Third) scale ratio.
+
+---
+
+## Font families
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '24px' }}>
+  <div style={{ padding: '24px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', border: '1px solid var(--color-neutral-200)' }}>
+    <div style={{ fontFamily: '"Rem", system-ui, sans-serif', fontSize: '1.78rem', fontWeight: 600, marginBottom: '16px' }}>
+      Rem
+    </div>
+    <div style={{ fontSize: '0.8rem', color: 'var(--color-neutral-600)' }}>
+      <strong>Usage:</strong> Headlines, Labels, Menu items, CTAs
+    </div>
+    <div style={{ marginTop: '16px', fontFamily: '"Rem", system-ui, sans-serif' }}>
+      <div>ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+      <div>abcdefghijklmnopqrstuvwxyz</div>
+      <div>0123456789</div>
+    </div>
+  </div>
+  <div style={{ padding: '24px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', border: '1px solid var(--color-neutral-200)' }}>
+    <div style={{ fontFamily: '"Noto Sans JP", system-ui, sans-serif', fontSize: '1.78rem', fontWeight: 400, marginBottom: '16px' }}>
+      Noto Sans JP
+    </div>
+    <div style={{ fontSize: '0.8rem', color: 'var(--color-neutral-600)' }}>
+      <strong>Usage:</strong> Body text, Paragraphs, Descriptions
+    </div>
+    <div style={{ marginTop: '16px', fontFamily: '"Noto Sans JP", system-ui, sans-serif' }}>
+      <div>ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+      <div>abcdefghijklmnopqrstuvwxyz</div>
+      <div>0123456789</div>
+    </div>
+  </div>
+</div>
+
+---
+
+## Type scale
+
+Base size: **18px** | Scale ratio: **1.250** (Major Third)
+
+export const TypeScale = () => {
+  const sizes = [
+    { name: 'xs', rem: '0.64rem', px: '11.52px', sample: 'Extra small text' },
+    { name: 'sm', rem: '0.8rem', px: '14.4px', sample: 'Small text' },
+    { name: 'base', rem: '1rem', px: '18px', sample: 'Base text size' },
+    { name: 'lg', rem: '1.25rem', px: '22.5px', sample: 'Large text' },
+    { name: 'xl', rem: '1.56rem', px: '28.1px', sample: 'Extra large' },
+    { name: '2xl', rem: '1.95rem', px: '35.2px', sample: '2X large' },
+    { name: '3xl', rem: '2.44rem', px: '43.9px', sample: '3X large' },
+    { name: '4xl', rem: '3.05rem', px: '54.9px', sample: '4X large' },
+  ];
+  return (
+    <div style={{ marginTop: '24px' }}>
+      {sizes.map((size) => (
+        <div key={size.name} style={{
+          display: 'grid',
+          gridTemplateColumns: '80px 80px 80px 1fr',
+          alignItems: 'center',
+          padding: '16px 0',
+          borderBottom: '1px solid var(--color-neutral-100)',
+        }}>
+          <code style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--color-neutral-600)' }}>{size.name}</code>
+          <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>{size.rem}</span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>{size.px}</span>
+          <span style={{ fontSize: size.rem, lineHeight: '1.4' }}>{size.sample}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<TypeScale />
+
+---
+
+## Headlines
+
+Headlines use **Rem** font with **125% line height**.
+
+export const Headlines = () => {
+  const headlines = [
+    { name: 'H1', rem: '2.44rem', px: '43.95px', weight: 600, sample: 'Heading level 1' },
+    { name: 'H2', rem: '1.95rem', px: '35.16px', weight: 600, sample: 'Heading level 2' },
+    { name: 'H3', rem: '1.56rem', px: '28.13px', weight: 600, sample: 'Heading level 3' },
+    { name: 'H4', rem: '1.25rem', px: '22.5px', weight: 600, sample: 'Heading level 4' },
+    { name: 'H5', rem: '1rem', px: '18px', weight: 600, sample: 'Heading level 5' },
+  ];
+  return (
+    <div style={{ marginTop: '24px' }}>
+      {headlines.map((h) => (
+        <div key={h.name} style={{
+          display: 'grid',
+          gridTemplateColumns: '60px 80px 80px 1fr',
+          alignItems: 'center',
+          padding: '20px 0',
+          borderBottom: '1px solid var(--color-neutral-100)',
+        }}>
+          <code style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--color-neutral-600)' }}>{h.name}</code>
+          <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>{h.rem}</span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-400)' }}>{h.px}</span>
+          <span style={{
+            fontFamily: '"Rem", system-ui, sans-serif',
+            fontSize: h.rem,
+            fontWeight: h.weight,
+            lineHeight: '125%',
+            letterSpacing: '0.0025em',
+          }}>{h.sample}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<Headlines />
+
+### Headline clamp values
+
+For fluid typography, use clamp() values:
+
+| Level | Clamp Value |
+|-------|-------------|
+| H1 | `clamp(2.2rem, 4vw, 2.44rem)` |
+| H2 | `clamp(1.8rem, 3.5vw, 1.95rem)` |
+| H3 | `clamp(1.4rem, 3vw, 1.56rem)` |
+| H4 | `clamp(1.15rem, 2.5vw, 1.25rem)` |
+| H5 | `clamp(0.95rem, 2vw, 1rem)` |
+
+---
+
+## Body text
+
+Body text uses **Noto Sans JP** with **150% line height** for optimal readability.
+
+export const BodyText = () => {
+  const body = [
+    { name: 'Large', rem: '1.25rem', px: '22.5px', sample: 'Large body text for lead paragraphs and important content that needs emphasis.' },
+    { name: 'Medium', rem: '1rem', px: '18px', sample: 'Medium body text is the default size for most content. It provides comfortable reading at normal distance.' },
+    { name: 'Small', rem: '0.8rem', px: '14.4px', sample: 'Small body text for secondary information, captions, and supporting details.' },
+    { name: 'XS', rem: '0.64rem', px: '11.52px', sample: 'Extra small for metadata, timestamps, and fine print.' },
+  ];
+  return (
+    <div style={{ marginTop: '24px' }}>
+      {body.map((b) => (
+        <div key={b.name} style={{
+          padding: '20px 0',
+          borderBottom: '1px solid var(--color-neutral-100)',
+        }}>
+          <div style={{ display: 'flex', gap: '16px', marginBottom: '8px' }}>
+            <code style={{ fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--color-neutral-600)' }}>Body {b.name}</code>
+            <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>{b.rem}</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--color-neutral-400)' }}>{b.px}</span>
+          </div>
+          <p style={{
+            fontFamily: '"Noto Sans JP", system-ui, sans-serif',
+            fontSize: b.rem,
+            fontWeight: 400,
+            lineHeight: '150%',
+            letterSpacing: '0.0025em',
+            margin: 0,
+            color: 'var(--color-text-primary)',
+          }}>{b.sample}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<BodyText />
+
+---
+
+## Labels
+
+Labels use **Rem** font with **125% line height**. Used for form labels, buttons, and UI elements.
+
+export const Labels = () => {
+  const labels = [
+    { name: 'Large', rem: '1rem', px: '18px', weight: 500 },
+    { name: 'Medium', rem: '0.8rem', px: '14.4px', weight: 500 },
+    { name: 'Small', rem: '0.64rem', px: '11.52px', weight: 500 },
+  ];
+  return (
+    <div style={{ display: 'flex', gap: '32px', marginTop: '24px' }}>
+      {labels.map((l) => (
+        <div key={l.name} style={{
+          padding: '16px 24px',
+          backgroundColor: 'var(--color-neutral-50)',
+          borderRadius: '8px',
+          border: '1px solid var(--color-neutral-200)',
+          textAlign: 'center',
+        }}>
+          <div style={{
+            fontFamily: '"Rem", system-ui, sans-serif',
+            fontSize: l.rem,
+            fontWeight: l.weight,
+            lineHeight: '125%',
+            marginBottom: '8px',
+          }}>Label {l.name}</div>
+          <code style={{ fontFamily: 'monospace', fontSize: '0.67rem', color: 'var(--color-neutral-500)' }}>{l.rem}</code>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<Labels />
+
+---
+
+## Font weights
+
+<div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap' }}>
+  <div style={{ padding: '20px 32px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '1.33rem', fontWeight: 400, marginBottom: '8px' }}>Regular</div>
+    <code style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>400</code>
+  </div>
+  <div style={{ padding: '20px 32px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '1.33rem', fontWeight: 500, marginBottom: '8px' }}>Medium</div>
+    <code style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>500</code>
+  </div>
+  <div style={{ padding: '20px 32px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '1.33rem', fontWeight: 600, marginBottom: '8px' }}>Semibold</div>
+    <code style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>600</code>
+  </div>
+  <div style={{ padding: '20px 32px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px', textAlign: 'center' }}>
+    <div style={{ fontSize: '1.33rem', fontWeight: 700, marginBottom: '8px' }}>Bold</div>
+    <code style={{ fontSize: '0.8rem', color: 'var(--color-neutral-500)' }}>700</code>
+  </div>
+</div>
+
+---
+
+## Line heights
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `tight` | 125% | Headlines, Labels |
+| `normal` | 150% | Body text |
+| `relaxed` | 175% | Long-form content |
+
+---
+
+## Text alignment
+
+<div style={{ marginTop: '16px', marginBottom: '24px', padding: '16px', backgroundColor: 'var(--color-interaction-error)', color: 'white', borderRadius: '8px' }}>
+  <strong>STRICT RULE:</strong> All text must be left-aligned. No exceptions.
+</div>
+
+| Context | Alignment | Rationale |
+|---------|-----------|-----------|
+| Headlines | Left | Establishes clear visual hierarchy |
+| Body text | Left | Optimizes reading flow and comprehension |
+| Labels | Left | Creates predictable form layouts |
+| Lists | Left | Maintains scannable structure |
+| Buttons/Pills | Left | Text inside interactive elements is left-aligned |
+| Chatbot messages | Left | Bubble position may vary, text inside is always left |
+
+### Why left-align?
+
+- **Natural reading flow** — Western languages read left-to-right; left alignment creates a consistent starting point
+- **Faster scanning** — Users can quickly scan content when the left edge is predictable
+- **Better accessibility** — Screen readers and assistive technologies work best with left-aligned text
+- **Reduced cognitive load** — No need to find the starting point of each line
+
+### Never center-align
+
+- Headlines or titles
+- Body text or descriptions
+- Button or pill text
+- Form labels
+- List items
+- Empty state content
+
+### Chatbot message positioning
+
+Chatbot bubbles may be positioned differently (user on right, bot on left), but the text **inside** is always left-aligned:
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px', maxWidth: '400px' }}>
+  <div style={{ alignSelf: 'flex-end', padding: '12px 16px', backgroundColor: 'var(--color-amber-100)', borderRadius: '12px 12px 4px 12px', maxWidth: '80%', textAlign: 'left' }}>
+    <span style={{ fontSize: '0.9rem' }}>How do I add a new property?</span>
+  </div>
+  <div style={{ alignSelf: 'flex-start', padding: '12px 16px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '12px 12px 12px 4px', maxWidth: '80%', textAlign: 'left' }}>
+    <span style={{ fontSize: '0.9rem' }}>To add a new property, click the "Add property" button in the top right corner of the map view.</span>
+  </div>
+</div>
+
+<div style={{ marginTop: '16px', padding: '16px', backgroundColor: 'var(--color-amber-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-brand-amber)' }}>
+  <strong>Remember:</strong> Bubble position ≠ text alignment. Text inside is <strong>always left-aligned</strong>.
+</div>
+
+---
+
+## Capitalization
+
+**Sentence case is the default** for all text. Title Case is reserved exclusively for CTAs (calls-to-action).
+
+| Text Type | Capitalization | Example |
+|-----------|----------------|---------|
+| Headlines | Sentence case | "Welcome to our platform" |
+| Body text | Sentence case | "Learn more about our features." |
+| Labels | Sentence case | "Email address" |
+| Menu items | Sentence case | "Account settings" |
+| Error messages | Sentence case | "Please enter a valid email" |
+| **CTAs (buttons)** | **Title Case** | "Get Started Now" |
+
+### Why sentence case?
+
+- **Easier to read** — Sentence case follows natural reading patterns
+- **Less cognitive load** — Title Case requires readers to parse each word
+- **More conversational** — Creates a friendly, approachable tone
+- **Consistent** — One rule for almost everything
+
+### CTA examples
+
+<div style={{ display: 'flex', gap: '16px', marginTop: '16px', marginBottom: '24px', flexWrap: 'wrap' }}>
+  <button style={{
+    fontFamily: '"Rem", system-ui, sans-serif',
+    fontSize: '1rem',
+    fontWeight: 500,
+    padding: '12px 24px',
+    backgroundColor: 'var(--color-brand-amber)',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+  }}>Get Started</button>
+  <button style={{
+    fontFamily: '"Rem", system-ui, sans-serif',
+    fontSize: '1rem',
+    fontWeight: 500,
+    padding: '12px 24px',
+    backgroundColor: 'var(--color-neutral-100)',
+    border: '1px solid var(--color-neutral-300)',
+    borderRadius: '8px',
+    cursor: 'pointer',
+  }}>Learn More</button>
+  <button style={{
+    fontFamily: '"Rem", system-ui, sans-serif',
+    fontSize: '1rem',
+    fontWeight: 500,
+    padding: '12px 24px',
+    backgroundColor: 'var(--color-brand-amber)',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+  }}>Sign Up Free</button>
+</div>
+
+---
+
+## Usage guidelines
+
+### CSS custom properties
+
+```css
+/* Font Families */
+var(--font-family-heading)   /* Rem */
+var(--font-family-body)      /* Noto Sans JP */
+var(--font-family-mono)      /* Monospace */
+
+/* Font Sizes */
+var(--font-size-xs)          /* 11.52px */
+var(--font-size-sm)          /* 14.4px */
+var(--font-size-base)        /* 18px */
+var(--font-size-lg)          /* 22.5px */
+var(--font-size-xl)          /* 28.13px */
+var(--font-size-2xl)         /* 35.16px */
+var(--font-size-3xl)         /* 43.95px */
+var(--font-size-4xl)         /* 54.93px */
+
+/* Font Weights */
+var(--font-weight-regular)   /* 400 */
+var(--font-weight-medium)    /* 500 */
+var(--font-weight-semibold)  /* 600 */
+var(--font-weight-bold)      /* 700 */
+
+/* Line Heights */
+var(--line-height-tight)     /* 125% */
+var(--line-height-normal)    /* 150% */
+var(--line-height-relaxed)   /* 175% */
+```
+
+### TypeScript import
+
+```tsx
+import { typography, headline, body, label } from '../src/tokens';
+
+// Access typography presets
+headline.h1.fontSize      // '43.95px'
+headline.h1.fontFamily    // '"Rem", system-ui, sans-serif'
+body.md.lineHeight        // '150%'
+label.lg.fontWeight       // 500
+```

@@ -1,0 +1,245 @@
+{/* Spacing.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+A consistent spacing system creates visual harmony and rhythm. Our desktop-optimized scale provides comfortable, breathable interfaces.
+
+---
+
+## Spacing scale
+
+Desktop-optimized with 8px base and 4px fine-tuning increments.
+
+export const SpacingScale = () => {
+  const spaces = [
+    { name: '0', value: '0px', calc: 'Zero' },
+    { name: '1', value: '8px', calc: 'Base minimum' },
+    { name: '2', value: '12px', calc: '+4px' },
+    { name: '3', value: '16px', calc: '+4px' },
+    { name: '4', value: '20px', calc: '+4px' },
+    { name: '5', value: '24px', calc: '+4px' },
+    { name: '6', value: '32px', calc: '+8px section' },
+    { name: '7', value: '40px', calc: '+8px' },
+    { name: '8', value: '48px', calc: '+8px' },
+    { name: '10', value: '64px', calc: 'Large' },
+    { name: '12', value: '80px', calc: 'Page-level' },
+    { name: '16', value: '128px', calc: 'Maximum' },
+  ];
+  return (
+    <div style={{ marginTop: '24px' }}>
+      {spaces.map((space) => (
+        <div key={space.name} style={{
+          display: 'grid',
+          gridTemplateColumns: '80px 80px 100px 1fr',
+          alignItems: 'center',
+          padding: '12px 0',
+          borderBottom: '1px solid var(--color-neutral-100)',
+        }}>
+          <code style={{ fontFamily: 'monospace', fontSize: '14px', color: 'var(--color-neutral-600)' }}>space-{space.name}</code>
+          <span style={{ fontSize: '14px', color: 'var(--color-neutral-700)', fontWeight: 500 }}>{space.value}</span>
+          <span style={{ fontSize: '12px', color: 'var(--color-neutral-400)' }}>{space.calc}</span>
+          <div style={{
+            width: space.value,
+            height: '24px',
+            backgroundColor: 'var(--color-amber-400)',
+            borderRadius: '4px',
+          }} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<SpacingScale />
+
+---
+
+## Semantic spacing tokens
+
+Named tokens for common use cases.
+
+export const SemanticSpacing = () => {
+  const tokens = [
+    { name: 'xxs', value: '8px', use: 'Minimum meaningful spacing' },
+    { name: 'xs', value: '12px', use: 'Small gaps between related items' },
+    { name: 's', value: '16px', use: 'Default component padding' },
+    { name: 'md', value: '20px', use: 'Medium spacing between elements' },
+    { name: 'l', value: '24px', use: 'Standard section padding' },
+    { name: 'xl', value: '32px', use: 'Large section spacing' },
+    { name: 'xxl', value: '40px', use: 'Extra large spacing' },
+    { name: '3xl', value: '48px', use: 'Major section breaks' },
+    { name: '4xl', value: '64px', use: 'Page-level spacing' },
+    { name: '5xl', value: '80px', use: 'Maximum spacing' },
+  ];
+  return (
+    <div style={{ marginTop: '24px' }}>
+      {tokens.map((token) => (
+        <div key={token.name} style={{
+          display: 'grid',
+          gridTemplateColumns: '100px 80px 200px 1fr',
+          alignItems: 'center',
+          padding: '16px 0',
+          borderBottom: '1px solid var(--color-neutral-100)',
+        }}>
+          <code style={{ fontFamily: 'monospace', fontSize: '14px', color: 'var(--color-blue-600)', fontWeight: 600 }}>{token.name}</code>
+          <span style={{ fontSize: '14px', color: 'var(--color-neutral-700)', fontWeight: 500 }}>{token.value}</span>
+          <span style={{ fontSize: '14px', color: 'var(--color-neutral-500)' }}>{token.use}</span>
+          <div style={{
+            width: token.value,
+            height: '24px',
+            backgroundColor: 'var(--color-blue-400)',
+            borderRadius: '4px',
+          }} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+<SemanticSpacing />
+
+---
+
+## Visual reference
+
+<div style={{ marginTop: '24px', padding: '24px', backgroundColor: 'var(--color-neutral-50)', borderRadius: '8px' }}>
+  <div style={{ display: 'flex', alignItems: 'flex-end', gap: '8px', flexWrap: 'wrap' }}>
+    {[8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 128].map((size) => (
+      <div key={size} style={{ textAlign: 'center' }}>
+        <div style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          backgroundColor: 'var(--color-amber-400)',
+          borderRadius: '4px',
+          marginBottom: '8px',
+        }} />
+        <code style={{ fontSize: '10px', color: 'var(--color-neutral-500)' }}>{size}</code>
+      </div>
+    ))}
+  </div>
+</div>
+
+---
+
+## Component spacing
+
+Common spacing patterns for UI components.
+
+### Button padding
+
+<div style={{ display: 'flex', gap: '16px', marginTop: '16px', flexWrap: 'wrap' }}>
+  <div style={{ padding: '8px 16px', backgroundColor: 'var(--color-amber-400)', borderRadius: '4px', fontSize: '14px' }}>SM: 8px 16px</div>
+  <div style={{ padding: '16px 24px', backgroundColor: 'var(--color-amber-400)', borderRadius: '4px', fontSize: '16px' }}>MD: 16px 24px</div>
+  <div style={{ padding: '24px 32px', backgroundColor: 'var(--color-amber-400)', borderRadius: '4px', fontSize: '18px' }}>LG: 24px 32px</div>
+</div>
+
+### Card padding
+
+<div style={{ display: 'flex', gap: '24px', marginTop: '24px', flexWrap: 'wrap' }}>
+  <div style={{ padding: '16px', backgroundColor: 'white', borderRadius: '8px', border: '1px solid var(--color-neutral-200)', width: '150px' }}>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>Small</div>
+    <div style={{ fontSize: '14px', fontWeight: 500 }}>16px padding</div>
+  </div>
+  <div style={{ padding: '24px', backgroundColor: 'white', borderRadius: '8px', border: '1px solid var(--color-neutral-200)', width: '180px' }}>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>Medium</div>
+    <div style={{ fontSize: '14px', fontWeight: 500 }}>24px padding</div>
+  </div>
+  <div style={{ padding: '32px', backgroundColor: 'white', borderRadius: '8px', border: '1px solid var(--color-neutral-200)', width: '200px' }}>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>Large</div>
+    <div style={{ fontSize: '14px', fontWeight: 500 }}>32px padding</div>
+  </div>
+</div>
+
+### Stack spacing (vertical rhythm)
+
+<div style={{ marginTop: '24px', padding: '24px', backgroundColor: 'white', borderRadius: '8px', border: '1px solid var(--color-neutral-200)', maxWidth: '400px' }}>
+  <div style={{ padding: '12px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '4px', marginBottom: '8px' }}>Item 1</div>
+  <div style={{ padding: '12px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '4px', marginBottom: '8px' }}>Item 2</div>
+  <div style={{ padding: '12px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '4px', marginBottom: '8px' }}>Item 3</div>
+  <div style={{ padding: '12px', backgroundColor: 'var(--color-neutral-100)', borderRadius: '4px' }}>Item 4</div>
+  <div style={{ marginTop: '16px', fontSize: '12px', color: 'var(--color-neutral-500)', textAlign: 'center' }}>Stack with 8px gap</div>
+</div>
+
+---
+
+## Usage guidelines
+
+### CSS custom properties
+
+```css
+/* Raw spacing values (8px base + 4px fine-tuning) */
+var(--space-0)     /* 0px */
+var(--space-1)     /* 8px - base minimum */
+var(--space-2)     /* 12px */
+var(--space-3)     /* 16px */
+var(--space-4)     /* 20px */
+var(--space-5)     /* 24px */
+var(--space-6)     /* 32px - section level */
+var(--space-7)     /* 40px */
+var(--space-8)     /* 48px */
+var(--space-10)    /* 64px */
+var(--space-12)    /* 80px */
+var(--space-16)    /* 128px */
+
+/* Semantic tokens */
+var(--spacing-xxs)   /* 8px */
+var(--spacing-xs)    /* 12px */
+var(--spacing-s)     /* 16px */
+var(--spacing-md)    /* 20px */
+var(--spacing-l)     /* 24px */
+var(--spacing-xl)    /* 32px */
+var(--spacing-xxl)   /* 40px */
+var(--spacing-3xl)   /* 48px */
+var(--spacing-4xl)   /* 64px */
+var(--spacing-5xl)   /* 80px */
+```
+
+### TypeScript import
+
+```tsx
+import { space, spacing, componentSpacing } from '../src/tokens';
+
+// Raw values
+space[1]                     // '8px' - base minimum
+space[2]                     // '12px'
+space[3]                     // '16px'
+space[5]                     // '24px'
+space[6]                     // '32px'
+
+// Semantic tokens
+spacing.xxs                  // '8px'
+spacing.s                    // '16px'
+spacing.xl                   // '32px'
+
+// Component-specific
+componentSpacing.cardPaddingMd    // '24px'
+componentSpacing.buttonPaddingLg  // '16px 24px'
+```
+
+---
+
+## Best practices
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-green-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-green-500)' }}>
+    <strong style={{ color: 'var(--color-green-700)' }}>Do</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)' }}>
+      <li>Use semantic tokens for consistency</li>
+      <li>Maintain consistent vertical rhythm</li>
+      <li>Group related items with tighter spacing</li>
+      <li>Use larger spacing between sections</li>
+    </ul>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-orange-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-interaction-error)' }}>
+    <strong style={{ color: 'var(--color-interaction-error)' }}>Don't</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)' }}>
+      <li>Use arbitrary pixel values</li>
+      <li>Mix different spacing scales</li>
+      <li>Overcrowd elements without breathing room</li>
+      <li>Use the same spacing everywhere</li>
+    </ul>
+  </div>
+</div>

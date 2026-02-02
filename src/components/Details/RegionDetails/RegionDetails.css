@@ -1,0 +1,51 @@
+/**
+ * RegionDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.region-details {
+  animation: fadeIn var(--duration-normal) var(--ease-out) forwards;
+}
+
+/* ==================== Header ==================== */
+
+.region-details__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.region-details__indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.region-details__title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.region-details__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-base-white);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.region-details__subtitle {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+  margin-top: 2px;
+}
+
+/* ==================== Icon ==================== */
+
+.region-details__icon {
+  width: 16px;
+  height: 16px;
+}

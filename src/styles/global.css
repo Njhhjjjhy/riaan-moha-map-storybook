@@ -1,0 +1,378 @@
+/**
+ * Moha Map Design System - Global Styles
+ *
+ * CSS custom properties generated from design tokens.
+ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+/* Note: Rem font needs to be imported or self-hosted */
+/* For now using system fallback until Rem is available */
+
+:root {
+  /* ==================== Colors ==================== */
+
+  /* Brand */
+  --color-brand-amber: #FBB931;
+  --color-brand-orange: #FF9424;
+
+  /* Interaction */
+  --color-interaction-error: #D03131;
+  --color-interaction-success: #19B64E;
+  --color-interaction-disabled: #8E8F8F;
+  --color-interaction-hyperlink: #1282C0;
+
+  /* Base */
+  --color-base-black: #1E1F20;
+  --color-base-white: #FEFEFE;
+  --color-base-background: #F9F9F9;
+
+  /* Neutral Scale */
+  --color-neutral-50: #FFFFFF;
+  --color-neutral-100: #EDEEF1;
+  --color-neutral-200: #D8DBDF;
+  --color-neutral-300: #B6BAC3;
+  --color-neutral-400: #8E95A2;
+  --color-neutral-500: #6B7280;
+  --color-neutral-600: #5B616E;
+  --color-neutral-700: #4A4E5A;
+  --color-neutral-800: #40444C;
+  --color-neutral-900: #383A42;
+  --color-neutral-950: #25272C;
+
+  /* Amber Scale */
+  --color-amber-50: #FFFBEC;
+  --color-amber-100: #FEF2C9;
+  --color-amber-200: #FCE590;
+  --color-amber-300: #FBD259;
+  --color-amber-400: #FBB931;
+  --color-amber-500: #FFB111;
+  --color-amber-600: #F5A500;
+  --color-amber-700: #E79B00;
+  --color-amber-800: #D79000;
+  --color-amber-900: #BB7D00;
+  --color-amber-950: #A36D00;
+
+  /* Orange Scale (minimal use) */
+  --color-orange-50: #FFF7EE;
+  --color-orange-100: #FFEDD6;
+  --color-orange-200: #FDD6AD;
+  --color-orange-300: #FBB979;
+  --color-orange-400: #FF9424;
+  --color-orange-500: #FF8505;
+  --color-orange-600: #EF7A00;
+  --color-orange-700: #E37400;
+  --color-orange-800: #CF6A00;
+  --color-orange-900: #B95F00;
+  --color-orange-950: #A05200;
+
+  /* Green Scale */
+  --color-green-50: #F0FDF4;
+  --color-green-100: #DDFCE8;
+  --color-green-200: #BDF6D1;
+  --color-green-300: #8EE5AD;
+  --color-green-400: #52DC83;
+  --color-green-500: #19B64E;
+  --color-green-600: #12A443;
+  --color-green-700: #12953E;
+  --color-green-800: #0F7D34;
+  --color-green-900: #0C6C2D;
+  --color-green-950: #0A5925;
+
+  /* Blue Scale */
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #60A5FA;
+  --color-blue-500: #3B82F6;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #1D4ED8;
+  --color-blue-800: #1E40AF;
+  --color-blue-900: #1E3A8A;
+  --color-blue-950: #172554;
+
+  /* Semantic Colors */
+  --color-text-primary: var(--color-base-black);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-400);
+  --color-text-inverse: var(--color-base-white);
+  --color-bg-primary: var(--color-base-white);
+  --color-bg-secondary: var(--color-base-background);
+  --color-bg-tertiary: var(--color-neutral-100);
+  --color-border-default: var(--color-neutral-200);
+  --color-border-muted: var(--color-neutral-100);
+  --color-border-strong: var(--color-neutral-300);
+
+  /* ==================== Typography ==================== */
+
+  /* Font Families */
+  --font-family-heading: "Rem", system-ui, -apple-system, sans-serif;
+  --font-family-body: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Sizes (18px base, 1.250 ratio) - All values in rem for responsive scaling */
+  --font-size-xs: 0.64rem;     /* 11.52px */
+  --font-size-sm: 0.8rem;      /* 14.4px */
+  --font-size-base: 1rem;      /* 18px */
+  --font-size-lg: 1.25rem;     /* 22.5px */
+  --font-size-xl: 1.56rem;     /* 28.13px */
+  --font-size-2xl: 1.95rem;    /* 35.16px */
+  --font-size-3xl: 2.44rem;    /* 43.95px */
+  --font-size-4xl: 3.05rem;    /* 54.93px */
+
+  /* Line Heights */
+  --line-height-tight: 125%;
+  --line-height-normal: 150%;
+  --line-height-relaxed: 175%;
+
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0.0025em;
+  --letter-spacing-wide: 0.05em;
+
+  /* ==================== Spacing (8px base + 4px fine-tuning) ==================== */
+
+  --space-0: 0px;
+  --space-1: 8px;    /* Base minimum */
+  --space-2: 12px;   /* +4px fine adjustment */
+  --space-3: 16px;   /* +4px */
+  --space-4: 20px;   /* +4px */
+  --space-5: 24px;   /* +4px */
+  --space-6: 32px;   /* +8px section level */
+  --space-7: 40px;   /* +8px */
+  --space-8: 48px;   /* +8px */
+  --space-10: 64px;  /* Large spacing */
+  --space-12: 80px;  /* Page-level */
+  --space-16: 128px; /* Maximum */
+
+  /* Semantic Spacing */
+  --spacing-xxs: var(--space-1);   /* 8px */
+  --spacing-xs: var(--space-2);    /* 12px */
+  --spacing-s: var(--space-3);     /* 16px */
+  --spacing-md: var(--space-4);    /* 20px */
+  --spacing-l: var(--space-5);     /* 24px */
+  --spacing-xl: var(--space-6);    /* 32px */
+  --spacing-xxl: var(--space-7);   /* 40px */
+  --spacing-3xl: var(--space-8);   /* 48px */
+  --spacing-4xl: var(--space-10);  /* 64px */
+  --spacing-5xl: var(--space-12);  /* 80px */
+
+  /* ==================== Shadows ==================== */
+
+  --shadow-xs: 0 1px 2px 0 rgba(30, 31, 32, 0.1);
+  --shadow-sm: 0 1px 3px 0 rgba(30, 31, 32, 0.1), 0 1px 2px -1px rgba(30, 31, 32, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(30, 31, 32, 0.15), 0 2px 4px -2px rgba(30, 31, 32, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 31, 32, 0.15), 0 4px 6px -4px rgba(30, 31, 32, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(30, 31, 32, 0.2), 0 8px 10px -6px rgba(30, 31, 32, 0.15);
+  --shadow-2xl: 0 25px 50px -12px rgba(30, 31, 32, 0.2);
+
+  /* Focus Rings */
+  --focus-ring-default: 0 0 0 2px #FEFEFE, 0 0 0 4px #3B82F6;
+  --focus-ring-error: 0 0 0 2px #FEFEFE, 0 0 0 4px #D03131;
+  --focus-ring-success: 0 0 0 2px #FEFEFE, 0 0 0 4px #19B64E;
+
+  /* ==================== Motion ==================== */
+
+  /* Durations */
+  --duration-instant: 0ms;
+  --duration-fastest: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+  --duration-slowest: 700ms;
+
+  /* Easings */
+  --ease-linear: linear;
+  --ease-default: ease;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Transitions */
+  --transition-colors: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-hover: all 150ms cubic-bezier(0, 0, 0.2, 1);
+  --transition-transform: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  --transition-opacity: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-all: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ==================== Border Radius ==================== */
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ==================== Base Styles ==================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}
+
+/* ==================== Reduced Motion ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== Storybook Docs Typography ==================== */
+
+/* All headings - use Rem font and proper spacing */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--line-height-tight) !important;
+  letter-spacing: var(--letter-spacing-normal) !important;
+  margin-top: 32px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 16px !important;
+}
+
+/* Heading sizes in rem */
+h1 { font-size: var(--font-size-3xl) !important; }
+h2 { font-size: var(--font-size-2xl) !important; }
+h3 { font-size: var(--font-size-xl) !important; }
+h4 { font-size: var(--font-size-lg) !important; }
+h5 { font-size: var(--font-size-base) !important; }
+h6 { font-size: var(--font-size-sm) !important; }
+
+h1:first-child,
+h2:first-child {
+  margin-top: 0 !important;
+}
+
+/* Horizontal rules - no top margin since heading has padding-bottom */
+hr {
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+  border: none !important;
+  border-top: 1px solid var(--color-neutral-200) !important;
+}
+
+/* Heading following hr */
+hr + h2,
+hr + h3 {
+  margin-top: 0 !important;
+}
+
+/* Paragraphs */
+p {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  line-height: 1.6;
+}
+
+/* Lists */
+ul, ol {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* Tables */
+table {
+  margin-top: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+/* Code blocks */
+pre {
+  margin-top: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+/* ==================== Animations ==================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

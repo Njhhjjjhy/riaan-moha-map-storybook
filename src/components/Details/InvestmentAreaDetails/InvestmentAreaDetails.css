@@ -1,0 +1,203 @@
+/**
+ * InvestmentAreaDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.investment-area {
+  animation: fadeIn var(--duration-normal) var(--ease-out) forwards;
+}
+
+/* ==================== Header ==================== */
+
+.investment-area__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.investment-area__icon-container {
+  padding: var(--space-2);
+  background-color: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.investment-area__main-icon {
+  width: 24px;
+  height: 24px;
+  color: #34D399;
+}
+
+.investment-area__title-group {
+  flex: 1;
+}
+
+.investment-area__title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.investment-area__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==================== Description Card ==================== */
+
+.investment-area__description-card {
+  padding: var(--space-4);
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.investment-area__description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: var(--line-height-normal);
+}
+
+/* ==================== Info Grid ==================== */
+
+.investment-area__info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.investment-area__info-card {
+  padding: var(--space-3);
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.investment-area__info-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.investment-area__info-icon {
+  width: 16px;
+  height: 16px;
+  color: #34D399;
+}
+
+.investment-area__info-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.investment-area__info-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.investment-area__info-value--sm {
+  font-size: var(--font-size-sm);
+}
+
+.investment-area__info-subtext {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ==================== Section ==================== */
+
+.investment-area__section {
+  margin-bottom: var(--space-4);
+}
+
+.investment-area__section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 var(--space-2) 0;
+}
+
+/* ==================== Highlights ==================== */
+
+.investment-area__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.investment-area__highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.investment-area__highlight-icon {
+  width: 16px;
+  height: 16px;
+  color: #34D399;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.investment-area__highlight-content {
+  flex: 1;
+}
+
+.investment-area__highlight-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.investment-area__highlight-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ==================== Status Card ==================== */
+
+.investment-area__status-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background-color: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.2);
+  border-radius: var(--radius-lg);
+}
+
+.investment-area__status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: #FBBF24;
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.investment-area__status-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: #FDE68A;
+}
+
+.investment-area__status-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-left: auto;
+}

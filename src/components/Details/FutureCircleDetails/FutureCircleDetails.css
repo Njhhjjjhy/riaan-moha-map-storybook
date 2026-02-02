@@ -1,0 +1,264 @@
+/**
+ * FutureCircleDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.future-circle-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==================== Back Button ==================== */
+
+.future-circle-details__back-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.future-circle-details__back-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.future-circle-details__back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Header ==================== */
+
+.future-circle-details__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.future-circle-details__icon-container {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.future-circle-details__sparkle-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.future-circle-details__title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.future-circle-details__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #fbb931 0%, #e85d4c 100%);
+  color: #0f0f1a;
+}
+
+.future-circle-details__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: var(--space-1) 0 0 0;
+  line-height: var(--line-height-tight);
+}
+
+.future-circle-details__name-jp {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 2px 0 0 0;
+}
+
+/* ==================== Icons ==================== */
+
+.future-circle-details__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Zone Card ==================== */
+
+.future-circle-details__zone-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.future-circle-details__zone-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.future-circle-details__zone-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.future-circle-details__zone-radius {
+  display: flex;
+  flex-direction: column;
+}
+
+.future-circle-details__radius-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+.future-circle-details__radius-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.future-circle-details__zone-divider {
+  width: 1px;
+  height: 40px;
+  background-color: var(--color-border-default);
+}
+
+.future-circle-details__zone-coords {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.future-circle-details__coord-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+}
+
+.future-circle-details__coord-values {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.future-circle-details__coord-values p {
+  margin: 0;
+}
+
+/* ==================== Sections ==================== */
+
+.future-circle-details__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.future-circle-details__section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.future-circle-details__section-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Plans Card ==================== */
+
+.future-circle-details__plans-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.future-circle-details__plans-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.future-circle-details__plan-item {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.future-circle-details__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* ==================== Links ==================== */
+
+.future-circle-details__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.future-circle-details__link:hover {
+  border-color: rgba(251, 185, 49, 0.5);
+}
+
+.future-circle-details__link-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.future-circle-details__link:hover .future-circle-details__link-icon {
+  color: var(--color-amber-400);
+}
+
+.future-circle-details__link span {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.future-circle-details__link:hover span {
+  color: var(--color-amber-400);
+}

@@ -1,0 +1,279 @@
+{/* Shadows.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Shadows" />
+
+# Shadows
+
+Shadows create depth, hierarchy, and focus in our interfaces. Our elevation system uses subtle, professional shadows optimized for desktop displays.
+
+---
+
+## Elevation scale
+
+<div style={{ marginTop: '24px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: 'none',
+    textAlign: 'center',
+    border: '1px dashed var(--color-neutral-200)',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>None</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-none</code>
+  </div>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 1px 2px 0 rgba(30, 31, 32, 0.1)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>XS</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-xs</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Subtle lift</div>
+  </div>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 1px 3px 0 rgba(30, 31, 32, 0.1), 0 1px 2px -1px rgba(30, 31, 32, 0.1)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>SM</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-sm</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Small elevation</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '32px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '32px' }}>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 4px 6px -1px rgba(30, 31, 32, 0.15), 0 2px 4px -2px rgba(30, 31, 32, 0.1)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>MD</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-md</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Medium elevation</div>
+  </div>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 10px 15px -3px rgba(30, 31, 32, 0.15), 0 4px 6px -4px rgba(30, 31, 32, 0.1)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>LG</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-lg</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Large elevation</div>
+  </div>
+  <div style={{
+    padding: '32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 20px 25px -5px rgba(30, 31, 32, 0.2), 0 8px 10px -6px rgba(30, 31, 32, 0.15)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>XL</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-xl</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Extra large</div>
+  </div>
+</div>
+
+<div style={{ marginTop: '32px', display: 'flex', justifyContent: 'center' }}>
+  <div style={{
+    padding: '48px 64px',
+    backgroundColor: 'white',
+    borderRadius: '12px',
+    boxShadow: '0 25px 50px -12px rgba(30, 31, 32, 0.2)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 600, marginBottom: '8px' }}>2XL</div>
+    <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)' }}>shadow-2xl</code>
+    <div style={{ fontSize: '12px', color: 'var(--color-neutral-400)', marginTop: '8px' }}>Maximum elevation</div>
+  </div>
+</div>
+
+---
+
+## Shadow values
+
+| Token | Value | Use Case |
+|-------|-------|----------|
+| `none` | `none` | Flat elements |
+| `xs` | `0 1px 2px 0 rgba(30,31,32,0.1)` | Cards at rest, subtle lift |
+| `sm` | `0 1px 3px, 0 1px 2px -1px` | Hover states, dropdowns |
+| `md` | `0 4px 6px -1px, 0 2px 4px -2px` | Active cards, floating elements |
+| `lg` | `0 10px 15px -3px, 0 4px 6px -4px` | Modals, popovers |
+| `xl` | `0 20px 25px -5px, 0 8px 10px -6px` | Dialogs, important overlays |
+| `2xl` | `0 25px 50px -12px` | Critical overlays |
+
+---
+
+## Focus rings
+
+Accessible focus indicators for keyboard navigation.
+
+<div style={{ display: 'flex', gap: '32px', marginTop: '24px', flexWrap: 'wrap' }}>
+  <div style={{
+    padding: '16px 32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 0 0 2px #FEFEFE, 0 0 0 4px #3B82F6',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500 }}>Default Focus</div>
+    <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Blue ring</code>
+  </div>
+  <div style={{
+    padding: '16px 32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 0 0 2px #FEFEFE, 0 0 0 4px #D03131',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500 }}>Error Focus</div>
+    <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Red ring</code>
+  </div>
+  <div style={{
+    padding: '16px 32px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 0 0 2px #FEFEFE, 0 0 0 4px #19B64E',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500 }}>Success Focus</div>
+    <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Green ring</code>
+  </div>
+</div>
+
+---
+
+## Inner shadows
+
+For pressed states and inset effects.
+
+<div style={{ display: 'flex', gap: '32px', marginTop: '24px' }}>
+  <div style={{
+    padding: '24px 48px',
+    backgroundColor: 'var(--color-neutral-100)',
+    borderRadius: '8px',
+    boxShadow: 'inset 0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500 }}>Inner SM</div>
+    <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Subtle inset</code>
+  </div>
+  <div style={{
+    padding: '24px 48px',
+    backgroundColor: 'var(--color-neutral-100)',
+    borderRadius: '8px',
+    boxShadow: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.1)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500 }}>Inner MD</div>
+    <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Medium inset</code>
+  </div>
+</div>
+
+---
+
+## Colored shadows
+
+For special emphasis and brand highlights.
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', marginTop: '24px' }}>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 4px 14px 0 rgba(251, 185, 49, 0.25)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500, color: 'var(--color-amber-700)' }}>Amber</div>
+    <code style={{ fontSize: '10px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Brand glow</code>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.25)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500, color: 'var(--color-blue-700)' }}>Blue</div>
+    <code style={{ fontSize: '10px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Interactive</code>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 4px 14px 0 rgba(25, 182, 78, 0.25)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500, color: 'var(--color-green-700)' }}>Green</div>
+    <code style={{ fontSize: '10px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Success</code>
+  </div>
+  <div style={{
+    padding: '24px',
+    backgroundColor: 'white',
+    borderRadius: '8px',
+    boxShadow: '0 4px 14px 0 rgba(208, 49, 49, 0.25)',
+    textAlign: 'center',
+  }}>
+    <div style={{ fontWeight: 500, color: 'var(--color-interaction-error)' }}>Error</div>
+    <code style={{ fontSize: '10px', color: 'var(--color-neutral-500)', display: 'block', marginTop: '8px' }}>Error state</code>
+  </div>
+</div>
+
+---
+
+## Usage guidelines
+
+### CSS custom properties
+
+```css
+/* Elevation shadows */
+var(--shadow-xs)
+var(--shadow-sm)
+var(--shadow-md)
+var(--shadow-lg)
+var(--shadow-xl)
+var(--shadow-2xl)
+
+/* Focus rings */
+var(--focus-ring-default)
+var(--focus-ring-error)
+var(--focus-ring-success)
+```
+
+### TypeScript import
+
+```tsx
+import { shadows, shadow, focusRing, coloredShadow } from '../src/tokens';
+
+// Elevation shadows
+shadow.md      // '0 4px 6px -1px rgba(30, 31, 32, 0.15)...'
+shadow.lg      // '0 10px 15px -3px...'
+
+// Focus rings
+focusRing.default    // '0 0 0 2px #FEFEFE, 0 0 0 4px #3B82F6'
+
+// Colored shadows
+coloredShadow.amber  // '0 4px 14px 0 rgba(251, 185, 49, 0.25)'
+```
+
+---
+
+## Elevation guidelines
+
+| Elevation | Use Case | Example Components |
+|-----------|----------|-------------------|
+| **0** | Flat, inline | Text, dividers |
+| **1** (xs) | Resting cards | Cards, tiles |
+| **2** (sm) | Hover states | Hovered cards, dropdowns |
+| **3** (md) | Floating | Tooltips, popovers |
+| **4** (lg) | Raised | Modals, sheets |
+| **5** (xl-2xl) | Overlay | Dialogs, critical modals |

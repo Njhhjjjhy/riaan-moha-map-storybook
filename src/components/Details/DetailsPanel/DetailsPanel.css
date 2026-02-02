@@ -1,0 +1,11 @@
+/**
+ * DetailsPanel Component Styles
+ * Orchestrator component - minimal styling, delegates to child components
+ */
+
+.details-panel {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+  background-color: var(--color-bg-secondary);
+}

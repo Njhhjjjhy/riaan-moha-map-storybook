@@ -1,0 +1,318 @@
+{/* Animation.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Animation" />
+
+# Animation
+
+Predefined animations for common UI patterns. These keyframe animations can be applied directly to elements for consistent, polished interactions.
+
+---
+
+## Fade animations
+
+Simple opacity transitions for revealing and hiding content.
+
+export const FadeDemo = () => (
+  <div style={{ display: 'flex', gap: '32px', marginTop: '24px' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '120px',
+        height: '80px',
+        backgroundColor: 'var(--color-amber-400)',
+        borderRadius: '8px',
+        animation: 'fadeIn 1s ease-out infinite alternate',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>fadeIn</code>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '120px',
+        height: '80px',
+        backgroundColor: 'var(--color-blue-400)',
+        borderRadius: '8px',
+        animation: 'fadeOut 1s ease-in infinite alternate-reverse',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>fadeOut</code>
+    </div>
+  </div>
+);
+
+<FadeDemo />
+
+---
+
+## Slide animations
+
+Directional movement combined with fade for entering content.
+
+export const SlideDemo = () => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', marginTop: '24px' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '60px',
+        backgroundColor: 'var(--color-green-400)',
+        borderRadius: '8px',
+        animation: 'slideInUp 1s ease-out infinite',
+      }} />
+      <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>slideInUp</code>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '60px',
+        backgroundColor: 'var(--color-green-400)',
+        borderRadius: '8px',
+        animation: 'slideInDown 1s ease-out infinite',
+      }} />
+      <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>slideInDown</code>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '60px',
+        backgroundColor: 'var(--color-green-400)',
+        borderRadius: '8px',
+        animation: 'slideInLeft 1s ease-out infinite',
+      }} />
+      <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>slideInLeft</code>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '60px',
+        backgroundColor: 'var(--color-green-400)',
+        borderRadius: '8px',
+        animation: 'slideInRight 1s ease-out infinite',
+      }} />
+      <code style={{ fontSize: '11px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>slideInRight</code>
+    </div>
+    <style>{`
+      @keyframes slideInLeft {
+        from { transform: translateX(-16px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideInRight {
+        from { transform: translateX(16px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+    `}</style>
+  </div>
+);
+
+<SlideDemo />
+
+---
+
+## Scale animations
+
+Grow and shrink effects for modals and attention-grabbing elements.
+
+export const ScaleDemo = () => (
+  <div style={{ display: 'flex', gap: '48px', marginTop: '24px', justifyContent: 'center' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '100px',
+        backgroundColor: 'var(--color-amber-400)',
+        borderRadius: '12px',
+        animation: 'scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>scaleIn</code>
+      <span style={{ fontSize: '11px', color: 'var(--color-neutral-400)' }}>Modals, popovers</span>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '100px',
+        height: '100px',
+        backgroundColor: 'var(--color-blue-400)',
+        borderRadius: '12px',
+        animation: 'scaleOut 0.8s ease-in infinite alternate-reverse',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '12px', display: 'block' }}>scaleOut</code>
+      <span style={{ fontSize: '11px', color: 'var(--color-neutral-400)' }}>Closing, dismissing</span>
+    </div>
+    <style>{`
+      @keyframes scaleOut {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(0.95); opacity: 0; }
+      }
+    `}</style>
+  </div>
+);
+
+<ScaleDemo />
+
+---
+
+## Utility animations
+
+Continuous animations for loading states and attention.
+
+export const UtilityDemo = () => (
+  <div style={{ display: 'flex', gap: '48px', marginTop: '24px', justifyContent: 'center', alignItems: 'center' }}>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '48px',
+        height: '48px',
+        border: '4px solid var(--color-neutral-200)',
+        borderTopColor: 'var(--color-amber-400)',
+        borderRadius: '50%',
+        animation: 'spin 1s linear infinite',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '16px', display: 'block' }}>spin</code>
+      <span style={{ fontSize: '11px', color: 'var(--color-neutral-400)' }}>Loading spinners</span>
+    </div>
+    <div style={{ textAlign: 'center' }}>
+      <div style={{
+        width: '80px',
+        height: '16px',
+        backgroundColor: 'var(--color-neutral-200)',
+        borderRadius: '4px',
+        animation: 'pulse 2s ease-in-out infinite',
+      }} />
+      <code style={{ fontSize: '12px', color: 'var(--color-neutral-500)', marginTop: '16px', display: 'block' }}>pulse</code>
+      <span style={{ fontSize: '11px', color: 'var(--color-neutral-400)' }}>Skeleton loading</span>
+    </div>
+  </div>
+);
+
+<UtilityDemo />
+
+---
+
+## Animation presets
+
+| Animation | Duration | Easing | Use Case |
+|-----------|----------|--------|----------|
+| `fadeIn` | 200ms | ease-out | Content appearing |
+| `fadeOut` | 200ms | ease-in | Content disappearing |
+| `slideInUp` | 300ms | emphasized | Panels, sheets |
+| `slideInDown` | 300ms | emphasized | Dropdowns, menus |
+| `slideInLeft` | 300ms | emphasized | Side panels |
+| `slideInRight` | 300ms | emphasized | Side panels |
+| `scaleIn` | 300ms | bounce | Modals, popovers |
+| `scaleOut` | 200ms | ease-in | Closing modals |
+| `pulse` | 2s | ease-in-out | Loading states |
+| `spin` | 1s | linear | Spinners |
+
+---
+
+## Keyframe definitions
+
+```css
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+```
+
+---
+
+## Usage
+
+### CSS
+
+```css
+.modal {
+  animation: scaleIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.dropdown {
+  animation: slideInDown 200ms var(--ease-emphasized) forwards;
+}
+
+.loading-skeleton {
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+```
+
+### TypeScript import
+
+```tsx
+import { animation, keyframes } from '../src/tokens';
+
+// Animation presets
+animation.fadeIn       // 'fadeIn 200ms ease-out forwards'
+animation.scaleIn      // 'scaleIn 300ms bounce forwards'
+animation.pulse        // 'pulse 2s ease-in-out infinite'
+
+// Access keyframe definitions
+keyframes.slideInUp    // { from: {...}, to: {...} }
+```
+
+---
+
+## Best practices
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginTop: '24px' }}>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-green-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-green-500)' }}>
+    <strong style={{ color: 'var(--color-green-700)' }}>Do</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Use animations sparingly and purposefully</li>
+      <li>Match animation direction to content flow</li>
+      <li>Use fadeIn for simple reveals</li>
+      <li>Use scaleIn with bounce for emphasis</li>
+      <li>Always support reduced motion</li>
+    </ul>
+  </div>
+  <div style={{ padding: '20px', backgroundColor: 'var(--color-orange-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-interaction-error)' }}>
+    <strong style={{ color: 'var(--color-interaction-error)' }}>Don't</strong>
+    <ul style={{ margin: '12px 0 0 0', paddingLeft: '20px', color: 'var(--color-neutral-700)', fontSize: '14px' }}>
+      <li>Animate everything that moves</li>
+      <li>Use long animations for quick interactions</li>
+      <li>Chain multiple animations unnecessarily</li>
+      <li>Block user interaction during animation</li>
+      <li>Ignore accessibility preferences</li>
+    </ul>
+  </div>
+</div>

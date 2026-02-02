@@ -1,0 +1,85 @@
+{/* Introduction.mdx */}
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Moha Map Design System
+
+Welcome to the Moha Map Design System — a comprehensive guide to the visual language, components, and patterns that power the Moha Map application.
+
+## Purpose
+
+This design system serves as the single source of truth for:
+
+- **Visual consistency** across all interfaces
+- **Design tokens** for colors, typography, spacing, and motion
+- **Accessibility standards** ensuring inclusive design
+- **Component documentation** for developers and designers
+
+## Getting started
+
+### For designers
+
+Browse the **Foundations** section to understand our core design principles:
+
+1. **Color** — Our palette including brand colors, interaction states, and semantic meanings
+2. **Typography** — Font families, type scale, and text styles
+3. **Spacing** — Consistent spacing system for layouts and components
+4. **Shadows** — Elevation system for depth and hierarchy
+5. **Motion** — Animation principles and timing
+
+### For developers
+
+Design tokens are available as:
+
+- **TypeScript objects** — Import from `src/tokens`
+- **CSS custom properties** — Available globally via `src/styles/global.css`
+
+```tsx
+// TypeScript usage
+import { colors, typography, spacing } from '../src/tokens';
+
+// CSS custom properties
+.button {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-heading);
+  padding: var(--spacing-s) var(--spacing-md);
+}
+```
+
+## Design principles
+
+Our design system is built on these core principles:
+
+| Principle | Description |
+|-----------|-------------|
+| **Clarity** | Information is presented clearly and without ambiguity |
+| **Consistency** | Familiar patterns and behaviors across the application |
+| **Accessibility** | Designed for everyone, following WCAG 2.1 AA standards |
+| **Desktop-first** | Optimized for desktop experiences with larger screens |
+
+## Technology stack
+
+- **React** — Component library
+- **TypeScript** — Type-safe tokens and components
+- **Storybook** — Documentation and component playground
+- **CSS Custom Properties** — Themeable design tokens
+
+---
+
+## Quick links
+
+- [Color Palette](/docs/foundations-color--docs)
+- [Typography](/docs/foundations-typography--docs)
+- [Spacing](/docs/foundations-spacing--docs)
+- [Design Principles](/docs/guidelines-design-principles--docs)
+- [Accessibility](/docs/guidelines-accessibility--docs)
+
+---
+
+<div style={{ marginTop: '48px', padding: '24px', backgroundColor: 'var(--color-amber-50)', borderRadius: '8px', borderLeft: '4px solid var(--color-brand-amber)' }}>
+  <strong>Version 1.0.0</strong>
+  <p style={{ margin: '8px 0 0 0', color: 'var(--color-neutral-700)' }}>
+    Moha Map Design System — Light mode only
+  </p>
+</div>

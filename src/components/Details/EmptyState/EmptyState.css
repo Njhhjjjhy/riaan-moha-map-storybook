@@ -1,0 +1,39 @@
+/**
+ * EmptyState Component Styles
+ * Uses design tokens from global.css
+ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 256px;
+  text-align: center;
+}
+
+.empty-state__logo {
+  margin-bottom: var(--space-3);
+  opacity: 0.5;
+}
+
+.empty-state__logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.empty-state__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.empty-state__description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+  max-width: 200px;
+  margin: 0;
+}

@@ -1,0 +1,297 @@
+/**
+ * CorridorDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.corridor-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==================== Back Button ==================== */
+
+.corridor-details__back-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.corridor-details__back-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.corridor-details__back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Header ==================== */
+
+.corridor-details__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.corridor-details__indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.corridor-details__title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.corridor-details__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.corridor-details__name-jp {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  margin-top: 2px;
+}
+
+/* ==================== Icons ==================== */
+
+.corridor-details__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+}
+
+/* ==================== Route Card ==================== */
+
+.corridor-details__route-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.corridor-details__route-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.corridor-details__route-path {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+}
+
+.corridor-details__route-markers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.corridor-details__marker {
+  width: 16px;
+  height: 16px;
+}
+
+.corridor-details__marker--origin {
+  color: var(--color-amber-400);
+}
+
+.corridor-details__route-line {
+  width: 2px;
+  height: 32px;
+  background-color: var(--color-border-default);
+  margin: 4px 0;
+}
+
+.corridor-details__route-labels {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.corridor-details__route-point {
+  display: flex;
+  flex-direction: column;
+}
+
+.corridor-details__point-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.corridor-details__point-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==================== Stats Grid ==================== */
+
+.corridor-details__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.corridor-details__stat-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.corridor-details__stat-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.corridor-details__stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* ==================== Sections ==================== */
+
+.corridor-details__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.corridor-details__section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==================== Purpose Card ==================== */
+
+.corridor-details__purpose-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.corridor-details__purpose-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* ==================== Links ==================== */
+
+.corridor-details__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.corridor-details__link:hover {
+  border-color: rgba(251, 185, 49, 0.5);
+}
+
+.corridor-details__link-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.corridor-details__link:hover .corridor-details__link-icon {
+  color: var(--color-amber-400);
+}
+
+.corridor-details__link span {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.corridor-details__link:hover span {
+  color: var(--color-amber-400);
+}
+
+/* ==================== Legend ==================== */
+
+.corridor-details__legend {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border-default);
+}
+
+.corridor-details__legend-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-1) 0;
+}
+
+.corridor-details__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.corridor-details__legend-line {
+  width: 24px;
+  height: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.corridor-details__legend-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.corridor-details__legend-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  opacity: 0.75;
+  margin: var(--space-1) 0 0 0;
+}

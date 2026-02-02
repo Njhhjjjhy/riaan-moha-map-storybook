@@ -1,0 +1,52 @@
+/**
+ * MarkdownText Styles
+ *
+ * Design System Alignment:
+ * - Typography: Noto Sans JP for body text, left-aligned
+ * - Colors: Hyperlink color for links per Interaction guidelines
+ * - Accessibility: Visible focus states, underline for discoverability
+ */
+
+.markdown-text {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal); /* 150% for body text */
+  letter-spacing: var(--letter-spacing-normal);
+  text-align: left; /* All text left-aligned per Typography guidelines */
+}
+
+/* Bold text styling */
+.markdown-text__bold {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Links - use interaction hyperlink color per Color guidelines */
+.markdown-text__link {
+  color: var(--color-interaction-hyperlink); /* #1282C0 - correct hyperlink color */
+  text-decoration: underline; /* Always underline for discoverability (Accessibility) */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: var(--transition-colors);
+}
+
+.markdown-text__link:hover {
+  color: var(--color-blue-700); /* Darker on hover */
+  text-decoration-thickness: 2px;
+}
+
+/* Focus state for keyboard navigation (Accessibility) */
+.markdown-text__link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-default);
+  border-radius: var(--radius-sm);
+}
+
+/* Visited state for navigation awareness */
+.markdown-text__link:visited {
+  color: var(--color-blue-800);
+}
+
+/* Active/pressed state */
+.markdown-text__link:active {
+  color: var(--color-blue-900);
+}

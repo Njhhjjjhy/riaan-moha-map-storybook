@@ -1,0 +1,225 @@
+/**
+ * CompanyDetails Component Styles
+ * Uses design tokens from global.css
+ */
+
+.company-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ==================== Back Button ==================== */
+
+.company-details__back-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.company-details__back-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.company-details__back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Header ==================== */
+
+.company-details__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.company-details__logo-container {
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-base-white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.company-details__logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.company-details__title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-details__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+}
+
+.company-details__name-jp {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+  margin-top: 2px;
+}
+
+/* ==================== Investment Card ==================== */
+
+.company-details__investment-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.company-details__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.company-details__card-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.company-details__card-icon--gold {
+  color: var(--color-amber-400);
+}
+
+.company-details__card-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.company-details__investment-value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-amber-400);
+  margin: 0;
+}
+
+/* ==================== Sections ==================== */
+
+.company-details__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.company-details__section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.company-details__section-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==================== Breakdown Card ==================== */
+
+.company-details__breakdown-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+}
+
+.company-details__breakdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.company-details__breakdown-item {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.company-details__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-amber-400);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* ==================== Links ==================== */
+
+.company-details__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.company-details__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.company-details__link:hover {
+  border-color: rgba(251, 185, 49, 0.5);
+}
+
+.company-details__link-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.company-details__link:hover .company-details__link-icon {
+  color: var(--color-amber-400);
+}
+
+.company-details__link span {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition: var(--transition-colors);
+}
+
+.company-details__link:hover span {
+  color: var(--color-amber-400);
+}

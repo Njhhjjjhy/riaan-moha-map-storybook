@@ -1,0 +1,81 @@
+/**
+ * ChatEmpty Styles
+ *
+ * Design System Alignment:
+ * - Typography: Rem for headlines, Noto Sans JP for body
+ * - Text alignment: STRICT left-aligned for all text (CTAs excepted)
+ * - Spacing: Semantic tokens for consistent rhythm
+ * - Colors: Neutral for text hierarchy, amber for interactive elements
+ * - Accessibility: Focus rings, 44px min touch targets
+ */
+
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* STRICT: Left-align content */
+  justify-content: center;
+  height: 100%;
+  text-align: left; /* STRICT: All text left-aligned */
+  padding: var(--spacing-md); /* 20px */
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.chat-empty__title {
+  font-family: var(--font-family-heading); /* Rem for headlines */
+  font-size: var(--font-size-base); /* 18px - H5 equivalent */
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight); /* 125% for headlines */
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-xs) 0; /* 12px bottom */
+  padding: 0;
+}
+
+.chat-empty__subtitle {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm); /* 14.4px */
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary); /* Using secondary instead of muted for better contrast */
+  line-height: var(--line-height-normal); /* 150% for body */
+  margin: 0;
+  max-width: 320px; /* Constrain for readability */
+}
+
+.chat-empty__questions {
+  margin-top: var(--spacing-l); /* 24px */
+  display: flex;
+  flex-direction: column; /* Stack vertically for left-alignment */
+  align-items: flex-start; /* STRICT: Left-align CTA group */
+  gap: var(--spacing-xs); /* 12px */
+}
+
+/* Question button - 44px min height for touch targets (Accessibility) */
+.chat-empty__question-btn {
+  font-size: var(--font-size-sm); /* 14.4px - matches body text */
+  font-family: var(--font-family-body); /* Noto Sans JP */
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal); /* 150% for body text */
+  color: var(--color-neutral-800); /* Neutral text */
+  text-align: left; /* STRICT: All text left-aligned */
+  background-color: var(--color-amber-50);
+  border: 1px solid var(--color-amber-300); /* Darker border for 3:1 UI contrast */
+  padding: var(--space-1) var(--spacing-s); /* 8px 16px */
+  min-height: 44px; /* WCAG touch target */
+  border-radius: 8px; /* 8px radius */
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.chat-empty__question-btn:hover {
+  background-color: var(--color-amber-100);
+  border-color: var(--color-amber-400);
+}
+
+.chat-empty__question-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-default);
+}
+
+.chat-empty__question-btn:active {
+  background-color: var(--color-amber-200);
+}
